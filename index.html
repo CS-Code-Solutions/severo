@@ -153,18 +153,42 @@
             50% { transform: translate(40px,30px); }
         }
 
+        .hero-logo-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 34rem;
+            margin: 0 auto;
+        }
+
+        .hero-logo-wrap::before {
+            content: '';
+            position: absolute;
+            width: 78%;
+            height: 78%;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(152,204,25,0.22) 0%, rgba(152,204,25,0.05) 55%, transparent 75%);
+            filter: blur(18px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
         .hero-logo {
+            position: relative;
+            z-index: 1;
             animation: logoIn 1.1s cubic-bezier(.2,.8,.2,1) both, pulseGlow 5s ease-in-out 1.2s infinite;
         }
 
         @keyframes logoIn {
-            from { opacity: 0; transform: scale(.85) translateY(20px); }
+            from { opacity: 0; transform: scale(.88) translateY(16px); }
             to { opacity: 1; transform: none; }
         }
 
         @keyframes pulseGlow {
             0%, 100% { filter: drop-shadow(0 0 0 rgba(152,204,25,0)); }
-            50% { filter: drop-shadow(0 0 28px rgba(152,204,25,.35)); }
+            50% { filter: drop-shadow(0 0 32px rgba(152,204,25,.42)); }
         }
 
         .gradient-text, h1 .text-lime-severo, h2 .text-lime-severo, h3 .text-lime-severo {
@@ -420,26 +444,26 @@
         </nav>
     </div>
 
-    <!-- Hero Section com a Logo Grande -->
-    <section class="hero-bg min-h-screen flex flex-col justify-between pt-6 pb-6 px-6 text-center border-b border-[#182433]">
+    <!-- Hero Section com a Logo em Destaque -->
+    <section class="hero-bg min-h-screen flex flex-col justify-between pt-3 pb-4 px-4 sm:px-6 text-center border-b border-[#182433]">
         <div></div>
 
         <!-- Conteúdo Principal do Hero -->
-        <div class="max-w-3xl mx-auto my-auto space-y-4">
-            <div class="flex justify-center">
-                <img src="logosevero.png" alt="Jean Goulart Severo Personal Trainer" class="hero-logo w-64 h-64 sm:w-[28rem] sm:h-[28rem] object-contain drop-shadow-2xl">
+        <div class="max-w-4xl w-full mx-auto my-auto space-y-2.5 sm:space-y-4">
+            <div class="hero-logo-wrap">
+                <img src="logosevero.png" alt="Jean Goulart Severo Personal Trainer" class="hero-logo w-80 h-80 sm:w-[32rem] sm:h-[32rem] object-contain drop-shadow-2xl">
             </div>
             <span class="text-lime-severo font-bold tracking-widest uppercase text-xs bg-[#98cc19]/10 px-4 py-1.5 rounded-full border border-[#98cc19]/30 inline-block drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">Treine com Propósito • Resultados de Verdade</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold mb-3 leading-tight text-white tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Investimento em Você, <span class="text-lime-severo">Resultados para a Vida</span></h1>
-            <p class="text-base md:text-lg text-gray-200 font-bold mb-6 max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">Consultoria online e treinamento presencial com planos personalizados, acompanhamento contínuo e suporte direto.</p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-2 leading-tight text-white tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Investimento em Você, <span class="text-lime-severo">Resultados para a Vida</span></h1>
+            <p class="text-base md:text-lg text-gray-200 font-bold mb-4 sm:mb-6 max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">Consultoria online e treinamento presencial com planos personalizados, acompanhamento contínuo e suporte direto.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 pt-1">
                 <a href="#modalidades" class="bg-lime-severo text-black font-extrabold px-8 py-3.5 rounded-xl transition shadow-xl text-base">Conhecer Modalidades</a>
                 <a href="#duvidas" class="border-2 border-[#98cc19] text-lime-severo hover:bg-[#98cc19] hover:text-black font-bold px-8 py-3.5 rounded-xl transition text-base">Tirar Dúvidas</a>
             </div>
         </div>
 
         <!-- Indicador de Rolagem Abaixo do Hero -->
-        <div class="pt-4">
+        <div class="pt-2">
             <div class="scroll-cue hidden sm:block" aria-hidden="true"></div>
         </div>
     </section>
