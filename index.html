@@ -106,7 +106,7 @@
             <a href="#historia" class="hover:text-[#98cc19] transition">Quem Sou</a>
             <!-- <a href="#metodo" class="hover:text-[#98cc19] transition">O Método</a> -->
             <a href="#modalidades" class="hover:text-[#98cc19] transition">Modalidades e Planos</a>
-            <a href="#planilhas" class="hover:text-[#98cc19] transition">Planilhas</a>
+            <!-- <a href="#planilhas" class="hover:text-[#98cc19] transition">Planilhas</a> -->
             <a href="#relatos" class="hover:text-[#98cc19] transition">Relatos</a>
             <a href="#duvidas" class="text-lime-severo hover:underline">Tirar Dúvidas</a>
         </nav>
@@ -173,8 +173,8 @@
             </div>
         </section>
 
-        <!-- SECÇÃO: PLANILHAS DE TREINO -->
-        <section id="planilhas" data-section-id="planilhas" class="py-6 space-y-6">
+        <!-- SECÇÃO: PLANILHAS DE TREINO (DESATIVADA TEMPORARIAMENTE - NÃO EXCLUÍDA) -->
+        <section id="planilhas" data-section-id="planilhas" class="hidden py-6 space-y-6">
             <div class="max-w-6xl mx-auto">
                 <div class="text-center mb-8 space-y-2">
                     <span class="text-lime-severo font-bold tracking-widest uppercase text-xs bg-[#98cc19]/10 px-4 py-1.5 rounded-full border border-[#98cc19]/30 inline-block drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">Materiais Prontos</span>
@@ -313,8 +313,9 @@
 
     <!-- Lógica Local (Sem conexão com banco de outro personal) -->
     <script>
-        // Flag de controle temporário da seção "O Método" (mude para true para reativar)
+        // Flags de controle temporário (mude para true para reativar)
         const METODO_SECTION_ENABLED = false;
+        const PLANILHAS_SECTION_ENABLED = false;
 
         // Chave Pix local temporária (ajuste quando criar o banco exclusivo do Severo)
         let activePixKey = "83430164087";
@@ -370,7 +371,9 @@
 
         document.addEventListener("DOMContentLoaded", function() {
             renderLocalModalidades();
-            renderLocalSpreadsheets();
+            if (PLANILHAS_SECTION_ENABLED) {
+                renderLocalSpreadsheets();
+            }
             renderLocalTestimonials();
         });
 
