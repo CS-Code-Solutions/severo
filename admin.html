@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel Administrativo | Severo Personal</title>
+    <title>Painel Administrativo | Jean Goulart Severo</title>
 
     <!-- Metadados Essenciais para SEO -->
-    <meta name="description" content="Painel Administrativo - Severo Personal Trainer & Consultoria Online e Presencial.">
-    <meta name="keywords" content="severo personal, painel administrativo, consultoria online, treino presencial">
-    <meta name="author" content="Severo">
+    <meta name="description" content="Painel Administrativo - Jean Goulart Severo Personal Trainer & Consultoria Online e Presencial.">
+    <meta name="keywords" content="jean goulart severo, severo personal, painel administrativo, consultoria online, treino presencial">
+    <meta name="author" content="Jean Goulart Severo">
 
     <!-- Open Graph / Redes Sociais -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://SEU-LINK-AQUI.github.io/">
-    <meta property="og:title" content="Painel Administrativo | Severo Personal">
+    <meta property="og:title" content="Painel Administrativo | Jean Goulart Severo">
     <meta property="og:description" content="Gestão de depoimentos, modalidades, planilhas e conteúdos do Severo Personal.">
-    <meta property="og:image" content="logo.png">
+    <meta property="og:image" content="logosevero.png">
 
-    <!-- Ícone da Aba do Navegador -->
-    <link rel="icon" type="image/png" href="logo.png">
+    <!-- Ícone da Aba do Navegador (mesmo do index.html) -->
+    <link rel="icon" type="image/png" href="logosevero.png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Cropper.js CSS para a ferramenta de recorte -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
     <style>
@@ -33,42 +33,171 @@
             --severo-red: #ef4444;
         }
 
-        body { font-family: 'Montserrat', sans-serif; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            background-color: var(--severo-bg-black);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Sora', 'Montserrat', sans-serif;
+            letter-spacing: -.02em;
+        }
+
+        /* Imagem de fundo solicitada (1796832187868.jpg) */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('1796832187868.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
+            pointer-events: none;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+
+        /* Camada escura e reflexo verde neon sutil para legibilidade */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(1000px 550px at 15% -10%, rgba(152, 204, 25, 0.14), transparent 60%),
+                radial-gradient(900px 500px at 110% 110%, rgba(24, 36, 51, 0.65), transparent 60%),
+                linear-gradient(180deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.88));
+        }
+
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #000000; }
         ::-webkit-scrollbar-thumb { background: #182433; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #98cc19; }
 
         .text-lime-severo { color: #98cc19; }
-        .bg-lime-severo { background-color: #98cc19; }
-        .bg-lime-severo:hover { background-color: #84b812; }
+        .bg-lime-severo {
+            background: linear-gradient(135deg, #b4e63a, #98cc19 55%, #7fb10f);
+        }
+        .bg-lime-severo:hover {
+            background: linear-gradient(135deg, #c2f04d, #a3d91e 55%, #8bc212);
+        }
         .border-lime-severo { border-color: #98cc19; }
         .bg-navy-severo { background-color: #182433; }
+
+        /* Caixa de Login com Brilho LED Verde Neon */
+        .login-neon-box {
+            position: relative;
+            background: linear-gradient(160deg, rgba(16, 24, 36, 0.84), rgba(4, 7, 13, 0.92));
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            backdrop-filter: blur(20px) saturate(140%);
+            border: 1.5px solid rgba(152, 204, 25, 0.75);
+            box-shadow:
+                0 0 18px rgba(152, 204, 25, 0.45),
+                0 0 45px rgba(152, 204, 25, 0.25),
+                0 28px 60px -20px rgba(0, 0, 0, 0.95),
+                inset 0 0 22px rgba(152, 204, 25, 0.14);
+            animation: neonPulse 3.2s ease-in-out infinite;
+        }
+
+        @keyframes neonPulse {
+            0%, 100% {
+                border-color: rgba(152, 204, 25, 0.72);
+                box-shadow:
+                    0 0 16px rgba(152, 204, 25, 0.40),
+                    0 0 40px rgba(152, 204, 25, 0.20),
+                    0 28px 60px -20px rgba(0, 0, 0, 0.95),
+                    inset 0 0 18px rgba(152, 204, 25, 0.12);
+            }
+            50% {
+                border-color: rgba(182, 242, 48, 0.98);
+                box-shadow:
+                    0 0 24px rgba(152, 204, 25, 0.72),
+                    0 0 62px rgba(152, 204, 25, 0.38),
+                    0 28px 60px -20px rgba(0, 0, 0, 0.95),
+                    inset 0 0 28px rgba(152, 204, 25, 0.22);
+            }
+        }
+
+        .login-logo-glow {
+            filter: drop-shadow(0 0 18px rgba(152, 204, 25, 0.45));
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #98cc19 !important;
+            box-shadow: 0 0 0 3px rgba(152, 204, 25, 0.18);
+        }
     </style>
 </head>
-<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-[#98cc19] selection:text-black">
+<body class="text-white min-h-screen flex flex-col justify-between selection:bg-[#98cc19] selection:text-black">
+
+    <!-- TELA DE LOGIN TEMPORÁRIA PARA DEMONSTRAÇÃO AO CLIENTE -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+        <div class="login-neon-box rounded-3xl p-7 sm:p-10 max-w-md w-full space-y-6">
+            <div class="text-center space-y-2">
+                <div class="flex justify-center">
+                    <img src="logosevero.png" alt="Logo Jean Goulart Severo" class="login-logo-glow w-28 h-28 sm:w-32 sm:h-32 object-contain">
+                </div>
+                <span class="text-lime-severo font-bold tracking-widest uppercase text-[11px] bg-[#98cc19]/10 px-3.5 py-1 rounded-full border border-[#98cc19]/35 inline-block">Acesso Restrito • Gestão</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Painel <span class="text-lime-severo">Severo</span></h1>
+                <p class="text-xs sm:text-sm text-gray-300">Entre para gerenciar depoimentos, modalidades, planilhas e conteúdos do site.</p>
+            </div>
+
+            <form onsubmit="handleTempLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-lime-severo mb-1.5">Usuário</label>
+                    <input type="text" id="loginUser" value="severo" required autocomplete="username" class="w-full bg-black/75 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none" placeholder="Digite o usuário">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-lime-severo mb-1.5">Senha</label>
+                    <input type="password" id="loginPass" value="severo123" required autocomplete="current-password" class="w-full bg-black/75 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none" placeholder="Digite a senha">
+                </div>
+
+                <div id="loginError" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3.5 py-2.5 text-center font-semibold">
+                    Usuário ou senha incorretos. Use os dados de demonstração abaixo.
+                </div>
+
+                <button type="submit" class="w-full bg-lime-severo text-black font-extrabold py-3.5 rounded-xl transition shadow-[0_10px_30px_-8px_rgba(152,204,25,0.65)] text-sm sm:text-base cursor-pointer">
+                    Entrar no Painel
+                </button>
+            </form>
+
+            <!-- Aviso discreto com o acesso temporário para apresentação -->
+            <div class="bg-black/60 border border-[#98cc19]/25 rounded-2xl p-3.5 text-center space-y-1">
+                <span class="block text-[10px] uppercase tracking-wider font-bold text-lime-severo">Acesso Temporário (Demonstração)</span>
+                <p class="text-xs text-gray-300">Usuário: <strong class="text-white font-mono">severo</strong> &nbsp;|&nbsp; Senha: <strong class="text-white font-mono">severo123</strong></p>
+            </div>
+        </div>
+    </div>
 
     <!-- CONTEÚDO DO PAINEL (MODO LOCAL ATIVO) -->
-    <div id="adminContent" class="flex-grow flex flex-col justify-between">
+    <div id="adminContent" class="hidden flex-grow flex flex-col justify-between">
         <!-- Header do Painel -->
-        <header class="bg-black border-b border-[#182433] px-6 py-4">
+        <header class="bg-black/80 backdrop-blur-md border-b border-[#182433] px-6 py-4">
             <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
                 <div class="flex items-center gap-3">
-                    <img src="logo.png" alt="Logo Severo" class="w-10 h-10 object-contain">
+                    <img src="logosevero.png" alt="Logo Jean Goulart Severo" class="w-12 h-12 object-contain drop-shadow-[0_0_10px_rgba(152,204,25,0.35)]">
                     <div>
                         <h1 class="font-bold text-lg text-white">Painel Administrativo</h1>
-                        <span class="text-xs text-lime-severo font-semibold">Severo Personal • Modo Local</span>
+                        <span class="text-xs text-lime-severo font-semibold">Jean Goulart Severo • Modo Demonstração</span>
                     </div>
                 </div>
-                <div class="flex items-center gap-3">
-                    <a href="index.html" target="_blank" class="text-sm bg-navy-severo/70 hover:bg-navy-severo border border-[#182433] text-gray-200 px-4 py-2 rounded-xl transition">Ver Site Principal</a>
-                    <button type="button" onclick="resetLocalData()" class="bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white border border-red-500/30 text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer">Resetar Dados Locais</button>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <a href="index.html" target="_blank" class="text-xs sm:text-sm bg-navy-severo/80 hover:bg-navy-severo border border-[#98cc19]/30 text-gray-100 font-semibold px-4 py-2 rounded-xl transition">Ver Site Principal</a>
+                    <button type="button" onclick="resetLocalData()" class="bg-navy-severo/70 hover:bg-[#223247] text-gray-300 hover:text-white border border-[#182433] text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">Resetar Dados</button>
+                    <button type="button" onclick="logoutTempAdmin()" class="bg-red-500/15 hover:bg-red-500 text-red-400 hover:text-white border border-red-500/35 text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer">Sair</button>
                 </div>
             </div>
         </header>
 
         <!-- Navegação por Abas -->
-        <div class="bg-black/70 px-6">
+        <div class="bg-black/65 backdrop-blur-sm px-6">
             <div class="max-w-7xl mx-auto flex gap-4 overflow-x-auto border-b border-[#182433]">
                 <button type="button" onclick="switchTab('depoimentos')" id="tabBtn-depoimentos" class="py-4 px-4 font-bold text-sm border-b-2 -mb-[1px] border-[#98cc19] text-lime-severo transition whitespace-nowrap cursor-pointer">Depoimentos</button>
                 <button type="button" onclick="switchTab('carrossel')" id="tabBtn-carrossel" class="py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer">Gestão de Carrossel</button>
@@ -83,27 +212,27 @@
             <!-- ABA 1: DEPOIMENTOS -->
             <section id="section-depoimentos" class="space-y-8">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    <div class="bg-navy-severo/40 border border-[#182433] p-6 rounded-2xl">
+                    <div class="bg-black/75 backdrop-blur-md border border-[#182433] p-6 rounded-2xl">
                         <span class="text-xs uppercase text-gray-400 font-semibold">Pendentes de Validação</span>
                         <h2 class="text-3xl font-extrabold text-lime-severo mt-2" id="pendingCount">0</h2>
                     </div>
-                    <div class="bg-navy-severo/40 border border-[#182433] p-6 rounded-2xl">
+                    <div class="bg-black/75 backdrop-blur-md border border-[#182433] p-6 rounded-2xl">
                         <span class="text-xs uppercase text-gray-400 font-semibold">Postados no Site</span>
                         <h2 class="text-3xl font-extrabold text-lime-severo mt-2" id="approvedCount">0</h2>
                     </div>
-                    <div class="bg-navy-severo/40 border border-[#182433] p-6 rounded-2xl">
+                    <div class="bg-black/75 backdrop-blur-md border border-[#182433] p-6 rounded-2xl">
                         <span class="text-xs uppercase text-gray-400 font-semibold">Total Registados</span>
                         <h2 class="text-3xl font-extrabold text-white mt-2" id="totalCount">0</h2>
                     </div>
                 </div>
 
-                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8">
+                <div class="bg-black/75 backdrop-blur-md border border-[#182433] rounded-3xl p-6 sm:p-8">
                     <h3 class="text-xl font-bold text-white mb-2">Relatos Pendentes (Locais)</h3>
                     <p class="text-sm text-gray-400 mb-6">Aprove ou exclua os relatos enviados localmente no navegador.</p>
                     <div id="pendingList" class="space-y-4"></div>
                 </div>
 
-                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8">
+                <div class="bg-black/75 backdrop-blur-md border border-[#182433] rounded-3xl p-6 sm:p-8">
                     <h3 class="text-xl font-bold text-white mb-2">Relatos Postados no Site</h3>
                     <p class="text-sm text-gray-400 mb-6">Depoimentos aprovados para exibição na landing page.</p>
                     <div id="approvedList" class="space-y-4"></div>
@@ -112,7 +241,7 @@
 
             <!-- ABA 2: GESTÃO DE CARROSSEL -->
             <section id="section-carrossel" class="hidden space-y-8">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-navy-severo/30 border border-[#182433] p-6 sm:p-8 rounded-3xl">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-black/75 backdrop-blur-md border border-[#182433] p-6 sm:p-8 rounded-3xl">
                     <div>
                         <h3 class="text-xl font-bold text-white mb-1">Conjuntos de Carrosséis do Site</h3>
                         <p class="text-sm text-gray-400">Gerencie os blocos de carrosséis (salvo localmente neste navegador).</p>
@@ -124,7 +253,7 @@
 
             <!-- ABA 3: PLANILHAS DE TREINO -->
             <section id="section-planilhas" class="hidden space-y-8">
-                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8">
+                <div class="bg-black/75 backdrop-blur-md border border-[#182433] rounded-3xl p-6 sm:p-8">
                     <h3 class="text-xl font-bold text-white mb-2">Adicionar Nova Planilha de Treino</h3>
                     <p class="text-sm text-gray-400 mb-6">Cadastre uma planilha pronta para teste local.</p>
 
@@ -132,20 +261,20 @@
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Nome da Planilha</label>
-                                <input type="text" id="newSpreadsheetName" placeholder="Ex: Protocolo Hipertrofia Severo" required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo">
+                                <input type="text" id="newSpreadsheetName" placeholder="Ex: Protocolo Hipertrofia Severo" required class="w-full bg-black/80 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Valor (Ex: R$ 70,00)</label>
-                                <input type="text" id="newSpreadsheetValue" placeholder="R$ 70,00" required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo">
+                                <input type="text" id="newSpreadsheetValue" placeholder="R$ 70,00" required class="w-full bg-black/80 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Arquivo PDF</label>
-                                <input type="file" id="newSpreadsheetFile" accept=".pdf" required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none file:mr-4 file:py-1 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#98cc19] file:text-black cursor-pointer">
+                                <input type="file" id="newSpreadsheetFile" accept=".pdf" required class="w-full bg-black/80 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none file:mr-4 file:py-1 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#98cc19] file:text-black cursor-pointer">
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Descrição</label>
-                            <textarea id="newSpreadsheetDesc" rows="3" placeholder="Descreva brevemente o conteúdo da planilha..." required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo"></textarea>
+                            <textarea id="newSpreadsheetDesc" rows="3" placeholder="Descreva brevemente o conteúdo da planilha..." required class="w-full bg-black/80 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none"></textarea>
                         </div>
                         <div>
                             <button type="submit" class="bg-lime-severo text-black font-extrabold px-8 py-3.5 rounded-xl transition shadow-xl text-sm cursor-pointer">+ Guardar e Adicionar Planilha</button>
@@ -153,7 +282,7 @@
                     </form>
                 </div>
 
-                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8">
+                <div class="bg-black/75 backdrop-blur-md border border-[#182433] rounded-3xl p-6 sm:p-8">
                     <h3 class="text-xl font-bold text-white mb-2">Planilhas Atuais Registadas</h3>
                     <p class="text-sm text-gray-400 mb-6">Lista de planilhas disponíveis no armazenamento local.</p>
                     <div id="spreadsheetsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
@@ -163,7 +292,7 @@
             <!-- ABA 4: CONTEÚDO DO SITE -->
             <section id="section-conteudo" class="hidden space-y-8">
                 <!-- Chave Pix para Compras de Planilhas -->
-                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="bg-black/75 backdrop-blur-md border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
                     <div>
                         <h3 class="text-xl font-bold text-white mb-1">Chave Pix para Venda de Planilhas</h3>
                         <p class="text-sm text-gray-400">Defina a chave Pix que aparecerá no QR Code e nas mensagens de confirmação.</p>
@@ -171,7 +300,7 @@
                     <div class="space-y-4">
                         <div>
                             <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Chave Pix Atual / Nova Chave</label>
-                            <input type="text" id="contentPixKey" placeholder="Ex: 83430164087" class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo">
+                            <input type="text" id="contentPixKey" placeholder="Ex: 83430164087" class="w-full bg-black/80 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none">
                         </div>
                         <div>
                             <button type="button" onclick="savePixKey()" class="bg-lime-severo text-black font-extrabold px-8 py-3 rounded-xl transition shadow-lg text-sm cursor-pointer">Salvar Nova Chave Pix</button>
@@ -180,7 +309,7 @@
                 </div>
 
                 <!-- Textos da Bio e Regra 24h -->
-                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="bg-black/75 backdrop-blur-md border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
                     <div>
                         <h3 class="text-xl font-bold text-white mb-1">Textos da Seção "Quem Sou" e Compromisso</h3>
                         <p class="text-sm text-gray-400">As alterações são guardadas automaticamente ao sair de cada campo.</p>
@@ -188,15 +317,15 @@
                     <div class="space-y-6">
                         <div>
                             <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Parágrafo 1</label>
-                            <textarea id="contentP1" rows="3" onblur="autoSaveContent()" class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo"></textarea>
+                            <textarea id="contentP1" rows="3" onblur="autoSaveContent()" class="w-full bg-black/80 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none"></textarea>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Parágrafo 2</label>
-                            <textarea id="contentP2" rows="3" onblur="autoSaveContent()" class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo"></textarea>
+                            <textarea id="contentP2" rows="3" onblur="autoSaveContent()" class="w-full bg-black/80 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none"></textarea>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Filosofia / Destaque</label>
-                            <textarea id="contentCitacao" rows="2" onblur="autoSaveContent()" class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo"></textarea>
+                            <textarea id="contentCitacao" rows="2" onblur="autoSaveContent()" class="w-full bg-black/80 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none"></textarea>
                         </div>
                         <div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-4 text-xs text-gray-200">
                             <strong class="text-red-500">Aviso Importante (Política 24h):</strong> Cancelamentos ou remarcações devem ser solicitados com no mínimo <strong class="text-red-500">24h de antecedência</strong>. Fora desse prazo, a aula é considerada realizada e cobrada normalmente.
@@ -205,7 +334,7 @@
                 </div>
 
                 <!-- Formas de Treino / Modalidades -->
-                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="bg-black/75 backdrop-blur-md border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div>
                             <h3 class="text-xl font-bold text-white mb-1">Modalidades e Planos (Severo)</h3>
@@ -218,7 +347,7 @@
                 </div>
 
                 <!-- Ordem das Seções -->
-                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="bg-black/75 backdrop-blur-md border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
                     <div>
                         <h3 class="text-xl font-bold text-white mb-1">Ordem de Exibição das Seções no Site</h3>
                         <p class="text-sm text-gray-400">Ajuste a posição em que cada seção aparece na página principal.</p>
@@ -229,8 +358,8 @@
         </main>
 
         <!-- Footer -->
-        <footer class="bg-black border-t border-[#182433] py-6 text-center text-xs text-gray-400 space-y-1.5">
-            <p>&copy; 2026 Severo Personal Trainer - Painel Administrativo</p>
+        <footer class="bg-black/85 backdrop-blur-md border-t border-[#182433] py-6 text-center text-xs text-gray-400 space-y-1.5">
+            <p>&copy; 2026 Jean Goulart Severo Personal Trainer - Painel Administrativo</p>
             <p class="text-gray-500">Powered by <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" class="text-gray-300 hover:text-[#98cc19] transition">CS Code Solutions</a></p>
         </footer>
     </div>
@@ -263,11 +392,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Nome da Planilha</label>
-                        <input type="text" id="editSpreadsheetName" required class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo">
+                        <input type="text" id="editSpreadsheetName" required class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Valor</label>
-                        <input type="text" id="editSpreadsheetValue" required class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo">
+                        <input type="text" id="editSpreadsheetValue" required class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none">
                     </div>
                 </div>
                 <div>
@@ -276,7 +405,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Descrição</label>
-                    <textarea id="editSpreadsheetDesc" rows="3" required class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo"></textarea>
+                    <textarea id="editSpreadsheetDesc" rows="3" required class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none"></textarea>
                 </div>
                 <button type="submit" class="w-full bg-lime-severo text-black font-extrabold py-3.5 rounded-xl transition shadow-xl text-base mt-2 cursor-pointer">Atualizar Planilha</button>
             </form>
@@ -292,6 +421,11 @@
 
     <!-- LÓGICA LOCAL DO PAINEL (SEM CONEXÃO EXTERNA) -->
     <script>
+        // Credenciais temporárias de demonstração ao cliente
+        const TEMP_DEMO_USER = "severo";
+        const TEMP_DEMO_PASS = "severo123";
+        const AUTH_SESSION_KEY = "severo_demo_admin_logged";
+
         const STORAGE_KEYS = {
             pixKey: "severo_local_pix_key",
             bio: "severo_local_bio",
@@ -313,7 +447,7 @@
         ];
 
         const defaultBio = {
-            p1: "Treinos estruturados com foco em disciplina, execução correta, estética, força e evolução constante — tanto na consultoria online quanto no atendimento presencial.",
+            p1: "Treinos estruturados com foco em disciplina, execução correta, estética, força e evolução constante, tanto na consultoria online quanto no atendimento presencial.",
             p2: "Cada plano é montado de acordo com a sua rotina, objetivos, nível atual e disponibilidade, com ajustes contínuos e suporte direto para manter a constância.",
             citacao: "Treine com propósito. Resultados de verdade com disciplina, foco e acompanhamento contínuo."
         };
@@ -342,8 +476,37 @@
         ];
 
         document.addEventListener("DOMContentLoaded", function() {
-            initLocalData();
+            if (sessionStorage.getItem(AUTH_SESSION_KEY) === "true") {
+                showAdminPanel();
+            }
         });
+
+        window.handleTempLogin = function(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUser').value.trim().toLowerCase();
+            const pass = document.getElementById('loginPass').value.trim();
+            const errorEl = document.getElementById('loginError');
+
+            if (user === TEMP_DEMO_USER && pass === TEMP_DEMO_PASS) {
+                errorEl.classList.add('hidden');
+                sessionStorage.setItem(AUTH_SESSION_KEY, "true");
+                showAdminPanel();
+            } else {
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        window.logoutTempAdmin = function() {
+            sessionStorage.removeItem(AUTH_SESSION_KEY);
+            document.getElementById('adminContent').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+        }
+
+        function showAdminPanel() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('adminContent').classList.remove('hidden');
+            initLocalData();
+        }
 
         function initLocalData() {
             loadPixKeyContent();
@@ -421,7 +584,7 @@
                                 <span class="text-xs text-gray-500">Data: ${t.date || 'Hoje'}</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <button type="button" onclick="approveLocalTestimonial(${idx})" class="bg-[#98cc19] text-black font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer">Aprovar</button>
+                                <button type="button" onclick="approveLocalTestimonial(${idx})" class="bg-lime-severo text-black font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer">Aprovar</button>
                                 <button type="button" onclick="deleteLocalTestimonial('pending', ${idx})" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white font-bold px-3 py-2 rounded-xl text-xs transition border border-red-500/30 cursor-pointer">Excluir</button>
                             </div>
                         </div>
@@ -616,19 +779,19 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Título</label>
-                        <input type="text" value="${m.title || ''}" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-title" required>
+                        <input type="text" value="${m.title || ''}" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none m-title" required>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Descrição</label>
-                        <textarea rows="3" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-desc" required>${m.desc || ''}</textarea>
+                        <textarea rows="3" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none m-desc" required>${m.desc || ''}</textarea>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Benefícios / Regras (Um por linha)</label>
-                        <textarea rows="3" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-items" required>${itemsText}</textarea>
+                        <textarea rows="3" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none m-items" required>${itemsText}</textarea>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Texto do Botão</label>
-                        <input type="text" value="${m.btn || ''}" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-btn" required>
+                        <input type="text" value="${m.btn || ''}" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none m-btn" required>
                     </div>
                     <button type="button" onclick="saveModalidadeCard()" class="w-full bg-lime-severo text-black font-extrabold py-3 rounded-xl transition shadow-lg text-sm cursor-pointer mt-2">Salvar Alterações</button>
                 `;
@@ -647,19 +810,19 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Título</label>
-                    <input type="text" placeholder="Ex: Consultoria Casal" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-title" required>
+                    <input type="text" placeholder="Ex: Consultoria Casal" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none m-title" required>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Descrição</label>
-                    <textarea rows="3" placeholder="Descrição do método..." class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-desc" required></textarea>
+                    <textarea rows="3" placeholder="Descrição do método..." class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none m-desc" required></textarea>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Benefícios / Regras (Um por linha)</label>
-                    <textarea rows="3" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-items" required></textarea>
+                    <textarea rows="3" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none m-items" required></textarea>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Texto do Botão</label>
-                    <input type="text" value="Tirar Dúvidas" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-btn" required>
+                    <input type="text" value="Tirar Dúvidas" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none m-btn" required>
                 </div>
                 <button type="button" onclick="saveModalidadeCard()" class="w-full bg-lime-severo text-black font-extrabold py-3 rounded-xl transition shadow-lg text-sm cursor-pointer mt-2">Salvar Alterações</button>
             `;
@@ -708,7 +871,7 @@
                 itemDiv.dataset.id = sec.id;
                 itemDiv.innerHTML = `
                     <div class="flex items-center gap-3">
-                        <span class="bg-[#98cc19] text-black font-extrabold w-7 h-7 rounded-xl flex items-center justify-center text-xs section-pos">${index + 1}</span>
+                        <span class="bg-lime-severo text-black font-extrabold w-7 h-7 rounded-xl flex items-center justify-center text-xs section-pos">${index + 1}</span>
                         <span class="font-bold text-white text-sm">${sec.name}</span>
                     </div>
                     <div class="flex gap-1">
@@ -824,8 +987,8 @@
 
         function appendGroupCard(group = { title: '', desc: '', items: [] }, gIndex = 0, startOpen = false) {
             const groupDiv = document.createElement('div');
-            groupDiv.className = "bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6 carousel-group-card";
-            const firstImg = (group.items && group.items.length > 0) ? group.items[0].image : 'logo.png';
+            groupDiv.className = "bg-black/75 backdrop-blur-md border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6 carousel-group-card";
+            const firstImg = (group.items && group.items.length > 0) ? group.items[0].image : 'logosevero.png';
 
             let itemsHTML = '';
             if (group.items && group.items.length > 0) {
@@ -865,7 +1028,7 @@
             groupDiv.innerHTML = `
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div class="flex items-center gap-4">
-                        <span class="bg-[#98cc19] text-black font-extrabold w-8 h-8 rounded-xl flex items-center justify-center text-sm group-index-badge">1</span>
+                        <span class="bg-lime-severo text-black font-extrabold w-8 h-8 rounded-xl flex items-center justify-center text-sm group-index-badge">1</span>
                         <div class="w-16 h-16 bg-black rounded-xl overflow-hidden border border-[#182433] flex items-center justify-center flex-shrink-0">
                             <img src="${firstImg}" class="w-full h-full object-cover group-cover-img">
                         </div>
@@ -886,11 +1049,11 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Título do Conjunto</label>
-                            <input type="text" value="${group.title || ''}" oninput="updateGroupHeaderPreview(this)" onblur="triggerAutoSaveCarousels()" required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo group-title-input">
+                            <input type="text" value="${group.title || ''}" oninput="updateGroupHeaderPreview(this)" onblur="triggerAutoSaveCarousels()" required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none group-title-input">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Descrição / Subtítulo do Conjunto</label>
-                            <input type="text" value="${group.desc || ''}" oninput="updateGroupHeaderPreview(this)" onblur="triggerAutoSaveCarousels()" required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo group-desc-input">
+                            <input type="text" value="${group.desc || ''}" oninput="updateGroupHeaderPreview(this)" onblur="triggerAutoSaveCarousels()" required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none group-desc-input">
                         </div>
                     </div>
                     <div>
@@ -969,7 +1132,7 @@
                         </div>
                     </div>
                     <div class="h-44 bg-black rounded-xl mb-3 flex items-center justify-center overflow-hidden border border-[#182433] relative">
-                        <img src="logo.png" class="w-full h-full object-cover item-img opacity-40">
+                        <img src="logosevero.png" class="w-full h-full object-contain p-4 item-img opacity-40">
                         <div class="absolute inset-0 flex items-center justify-center p-4">
                             <label class="bg-lime-severo text-black font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow-lg transition text-center block">
                                 Escolher e Recortar Imagem
@@ -1019,7 +1182,7 @@
             if (firstImg && coverImg && !firstImg.classList.contains('opacity-40')) {
                 coverImg.src = firstImg.src;
             } else if (coverImg) {
-                coverImg.src = 'logo.png';
+                coverImg.src = 'logosevero.png';
             }
         }
 
