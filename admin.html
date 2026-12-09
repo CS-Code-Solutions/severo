@@ -201,7 +201,8 @@
             <div class="max-w-7xl mx-auto flex gap-4 overflow-x-auto border-b border-[#182433]">
                 <button type="button" onclick="switchTab('depoimentos')" id="tabBtn-depoimentos" class="py-4 px-4 font-bold text-sm border-b-2 -mb-[1px] border-[#98cc19] text-lime-severo transition whitespace-nowrap cursor-pointer">Depoimentos</button>
                 <button type="button" onclick="switchTab('carrossel')" id="tabBtn-carrossel" class="py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer">Gestão de Carrossel</button>
-                <button type="button" onclick="switchTab('planilhas')" id="tabBtn-planilhas" class="py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer">Planilhas de Treino</button>
+                <!-- ABA DESATIVADA TEMPORARIAMENTE (NÃO EXCLUÍDA) -->
+                <button type="button" onclick="switchTab('planilhas')" id="tabBtn-planilhas" class="hidden py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer">Planilhas de Treino</button>
                 <button type="button" onclick="switchTab('conteudo')" id="tabBtn-conteudo" class="py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer">Conteúdo do Site</button>
             </div>
         </div>
@@ -251,7 +252,7 @@
                 <div id="carouselGroupsContainer" class="space-y-6"></div>
             </section>
 
-            <!-- ABA 3: PLANILHAS DE TREINO -->
+            <!-- ABA 3: PLANILHAS DE TREINO (DESATIVADA TEMPORARIAMENTE - NÃO EXCLUÍDA) -->
             <section id="section-planilhas" class="hidden space-y-8">
                 <div class="bg-black/75 backdrop-blur-md border border-[#182433] rounded-3xl p-6 sm:p-8">
                     <h3 class="text-xl font-bold text-white mb-2">Adicionar Nova Planilha de Treino</h3>
@@ -291,8 +292,8 @@
 
             <!-- ABA 4: CONTEÚDO DO SITE -->
             <section id="section-conteudo" class="hidden space-y-8">
-                <!-- Chave Pix para Compras de Planilhas -->
-                <div class="bg-black/75 backdrop-blur-md border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
+                <!-- Chave Pix para Compras de Planilhas (Oculta enquanto Planilhas está desativada) -->
+                <div id="pixSpreadsheetsCard" class="hidden bg-black/75 backdrop-blur-md border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
                     <div>
                         <h3 class="text-xl font-bold text-white mb-1">Chave Pix para Venda de Planilhas</h3>
                         <p class="text-sm text-gray-400">Defina a chave Pix que aparecerá no QR Code e nas mensagens de confirmação.</p>
@@ -421,6 +422,9 @@
 
     <!-- LÓGICA LOCAL DO PAINEL (SEM CONEXÃO EXTERNA) -->
     <script>
+        // Flag de controle temporário (mude para true para reativar Planilhas de Treino)
+        const PLANILHAS_TAB_ENABLED = false;
+
         // Credenciais temporárias de demonstração ao cliente
         const TEMP_DEMO_USER = "severo";
         const TEMP_DEMO_PASS = "severo123";
@@ -441,7 +445,7 @@
             { id: 'historia', name: 'Quem Sou' },
             { id: 'metodo', name: 'O Método (Desativado Temporariamente)' },
             { id: 'modalidades', name: 'Modalidades e Planos' },
-            { id: 'planilhas', name: 'Planilhas de Treino' },
+            { id: 'planilhas', name: 'Planilhas de Treino (Desativado Temporariamente)' },
             { id: 'relatos', name: 'Relatos' },
             { id: 'duvidas', name: 'Dúvidas e Contato' }
         ];
@@ -476,10 +480,29 @@
         ];
 
         document.addEventListener("DOMContentLoaded", function() {
+            applyPlanilhasVisibility();
             if (sessionStorage.getItem(AUTH_SESSION_KEY) === "true") {
                 showAdminPanel();
             }
         });
+
+        function applyPlanilhasVisibility() {
+            const tabBtn = document.getElementById('tabBtn-planilhas');
+            const section = document.getElementById('section-planilhas');
+            const pixCard = document.getElementById('pixSpreadsheetsCard');
+
+            if (PLANILHAS_TAB_ENABLED) {
+                if (tabBtn) tabBtn.classList.remove('hidden');
+                if (pixCard) pixCard.classList.remove('hidden');
+            } else {
+                if (tabBtn) tabBtn.classList.add('hidden');
+                if (section) section.classList.add('hidden');
+                if (pixCard) pixCard.classList.add('hidden');
+                if (section && !section.classList.contains('hidden')) {
+                    switchTab('depoimentos');
+                }
+            }
+        }
 
         window.handleTempLogin = function(e) {
             e.preventDefault();
@@ -505,6 +528,7 @@
         function showAdminPanel() {
             document.getElementById('loginScreen').classList.add('hidden');
             document.getElementById('adminContent').classList.remove('hidden');
+            applyPlanilhasVisibility();
             initLocalData();
         }
 
@@ -514,7 +538,9 @@
             loadModalidadesContent();
             loadCarouselContent();
             loadLocalTestimonialsAdmin();
-            loadSpreadsheets();
+            if (PLANILHAS_TAB_ENABLED) {
+                loadSpreadsheets();
+            }
             loadSectionsOrder();
         }
 
@@ -526,12 +552,15 @@
         }
 
         window.switchTab = function(tabName) {
+            if (tabName === 'planilhas' && !PLANILHAS_TAB_ENABLED) {
+                tabName = 'depoimentos';
+            }
             ['depoimentos', 'carrossel', 'planilhas', 'conteudo'].forEach(t => {
                 document.getElementById(`section-${t}`).classList.add('hidden');
-                document.getElementById(`tabBtn-${t}`).className = "py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer";
+                document.getElementById(`tabBtn-${t}`).className = `${t === 'planilhas' && !PLANILHAS_TAB_ENABLED ? 'hidden ' : ''}py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer`;
             });
             document.getElementById(`section-${tabName}`).classList.remove('hidden');
-            document.getElementById(`tabBtn-${tabName}`).className = "py-4 px-4 font-bold text-sm border-b-2 -mb-[1px] border-[#98cc19] text-lime-severo transition whitespace-nowrap cursor-pointer";
+            document.getElementById(`tabBtn-${tabName}`).className = `${tabName === 'planilhas' && !PLANILHAS_TAB_ENABLED ? 'hidden ' : ''}py-4 px-4 font-bold text-sm border-b-2 -mb-[1px] border-[#98cc19] text-lime-severo transition whitespace-nowrap cursor-pointer`;
         }
 
         function showToast() {
