@@ -106,6 +106,7 @@
             <a href="#historia" class="hover:text-[#98cc19] transition">Quem Sou</a>
             <!-- <a href="#metodo" class="hover:text-[#98cc19] transition">O Método</a> -->
             <a href="#modalidades" class="hover:text-[#98cc19] transition">Modalidades e Planos</a>
+            <a href="#resultados" class="hover:text-[#98cc19] transition">Resultados</a>
             <!-- <a href="#planilhas" class="hover:text-[#98cc19] transition">Planilhas</a> -->
             <a href="#relatos" class="hover:text-[#98cc19] transition">Relatos</a>
             <a href="#duvidas" class="text-lime-severo hover:underline">Tirar Dúvidas</a>
@@ -169,6 +170,30 @@
                 </div>
                 <div id="publicModalidadesContainer" class="grid md:grid-cols-2 gap-6">
                     <p class="text-xs text-gray-400 italic col-span-full text-center py-4">A carregar modalidades...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO: RESULTADOS (CARROSSEL TEMPORÁRIO) -->
+        <section id="resultados" data-section-id="resultados" class="py-6 space-y-6">
+            <div class="max-w-4xl mx-auto space-y-6 text-center">
+                <div class="space-y-2">
+                    <span class="text-lime-severo font-bold tracking-widest uppercase text-xs bg-[#98cc19]/10 px-4 py-1.5 rounded-full border border-[#98cc19]/30 inline-block drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">Evolução na Prática</span>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Resultados <span class="text-lime-severo">Reais</span></h3>
+                    <p class="text-sm font-bold text-gray-200 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] max-w-xl mx-auto">Acompanhamento, constância e evolução construídos treino a treino.</p>
+                </div>
+
+                <div class="relative bg-black/90 backdrop-blur border border-[#182433] rounded-3xl p-4 sm:p-8 shadow-2xl">
+                    <button type="button" onclick="changeResultadoSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/90 hover:bg-[#98cc19] text-lime-severo hover:text-black w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg z-30 transition border border-[#98cc19]/40 shadow-xl cursor-pointer">&#10094;</button>
+                    <button type="button" onclick="changeResultadoSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/90 hover:bg-[#98cc19] text-lime-severo hover:text-black w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg z-30 transition border border-[#98cc19]/40 shadow-xl cursor-pointer">&#10095;</button>
+
+                    <div class="px-8 sm:px-12">
+                        <div class="overflow-hidden rounded-2xl border border-[#182433] bg-navy-severo/40 aspect-[4/3] sm:aspect-video flex items-center justify-center">
+                            <img id="resultadoSlideImg" src="reaul1.jpg" alt="Resultado de aluno Jean Severo" class="w-full h-full object-contain">
+                        </div>
+                    </div>
+
+                    <div id="resultadoCounter" class="text-xs text-gray-400 pt-4 text-center">1 / 5</div>
                 </div>
             </div>
         </section>
@@ -317,6 +342,16 @@
         const METODO_SECTION_ENABLED = false;
         const PLANILHAS_SECTION_ENABLED = false;
 
+        // Carrossel temporário de resultados
+        const tempResultadosImages = [
+            "reaul1.jpg",
+            "reaul2.jpg",
+            "reaul3.jpg",
+            "reaul5.jpg",
+            "reaul6.jpg"
+        ];
+        let currentResultadoIndex = 0;
+
         // Chave Pix local temporária (ajuste quando criar o banco exclusivo do Severo)
         let activePixKey = "83430164087";
 
@@ -371,11 +406,29 @@
 
         document.addEventListener("DOMContentLoaded", function() {
             renderLocalModalidades();
+            renderResultadoSlide();
             if (PLANILHAS_SECTION_ENABLED) {
                 renderLocalSpreadsheets();
             }
             renderLocalTestimonials();
         });
+
+        function renderResultadoSlide() {
+            const imgEl = document.getElementById('resultadoSlideImg');
+            const counterEl = document.getElementById('resultadoCounter');
+            if (!imgEl || !tempResultadosImages.length) return;
+
+            imgEl.src = tempResultadosImages[currentResultadoIndex];
+            if (counterEl) {
+                counterEl.textContent = `${currentResultadoIndex + 1} / ${tempResultadosImages.length}`;
+            }
+        }
+
+        window.changeResultadoSlide = function(direction) {
+            if (!tempResultadosImages.length) return;
+            currentResultadoIndex = (currentResultadoIndex + direction + tempResultadosImages.length) % tempResultadosImages.length;
+            renderResultadoSlide();
+        }
 
         function renderLocalModalidades() {
             const container = document.getElementById('publicModalidadesContainer');
