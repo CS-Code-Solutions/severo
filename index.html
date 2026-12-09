@@ -303,8 +303,13 @@
             border-radius: 2px;
         }
 
-        .nav-glass a:hover::after {
+        .nav-glass a:hover::after,
+        .nav-glass a.nav-active::after {
             transform: scaleX(1);
+        }
+
+        .nav-glass a.nav-active {
+            color: #98cc19 !important;
         }
 
         /* Carrosséis */
@@ -412,7 +417,7 @@
             <a href="#resultados" class="hover:text-[#98cc19] transition">Resultados</a>
             <!-- <a href="#planilhas" class="hover:text-[#98cc19] transition">Planilhas</a> -->
             <a href="#relatos" class="hover:text-[#98cc19] transition">Relatos</a>
-            <a href="#duvidas" class="text-lime-severo hover:underline">Tirar Dúvidas</a>
+            <a href="#duvidas" class="hover:text-[#98cc19] transition">Tirar Dúvidas</a>
         </nav>
     </div>
 
@@ -444,7 +449,7 @@
                 <a href="#resultados" class="hover:text-[#98cc19] transition">Resultados</a>
                 <!-- <a href="#planilhas" class="hover:text-[#98cc19] transition">Planilhas</a> -->
                 <a href="#relatos" class="hover:text-[#98cc19] transition">Relatos</a>
-                <a href="#duvidas" class="text-lime-severo hover:underline">Tirar Dúvidas</a>
+                <a href="#duvidas" class="hover:text-[#98cc19] transition">Tirar Dúvidas</a>
             </nav>
         </div>
     </section>
@@ -1031,12 +1036,44 @@
     <script>
         (function () {
             var nav = document.getElementById('topNav'), hero = document.querySelector('.hero-bg');
+            var navLinks = document.querySelectorAll('.nav-glass a[href^="#"]');
+            var sectionIds = ['historia', 'modalidades', 'resultados', 'relatos', 'duvidas'];
+
+            function updateActiveNav() {
+                var scrollPos = window.scrollY + window.innerHeight * 0.35;
+                var currentId = '';
+
+                if (window.scrollY < hero.offsetHeight * 0.7) {
+                    currentId = '';
+                } else {
+                    for (var i = 0; i < sectionIds.length; i++) {
+                        var sec = document.getElementById(sectionIds[i]);
+                        if (sec && !sec.classList.contains('hidden')) {
+                            if (sec.offsetTop <= scrollPos) {
+                                currentId = sectionIds[i];
+                            }
+                        }
+                    }
+                    if (!currentId && (window.innerHeight + window.scrollY) >= document.body.scrollHeight - 40) {
+                        currentId = 'duvidas';
+                    }
+                }
+
+                navLinks.forEach(function (link) {
+                    var href = link.getAttribute('href').replace('#', '');
+                    link.classList.toggle('nav-active', currentId !== '' && href === currentId);
+                });
+            }
+
             function onScroll() {
                 var s = window.scrollY > hero.offsetHeight * 0.85;
                 nav.classList.toggle('show', s);
                 nav.setAttribute('aria-hidden', !s);
+                updateActiveNav();
             }
+
             window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', updateActiveNav, { passive: true });
             onScroll();
 
             var els = document.querySelectorAll('main > section:not(.hidden), footer');
