@@ -310,13 +310,21 @@
         /* Menu fixo flutuante */
         #topNav {
             position: fixed;
-            top: 14px;
+            top: 10px;
             left: 50%;
             transform: translate(-50%,-140%);
             z-index: 40;
-            width: calc(100% - 24px);
-            max-width: 56rem;
+            width: calc(100% - 28px);
+            max-width: 22.5rem;
             transition: transform .5s cubic-bezier(.2,.8,.2,1);
+        }
+
+        @media (min-width: 640px) {
+            #topNav {
+                top: 14px;
+                width: calc(100% - 24px);
+                max-width: 52rem;
+            }
         }
 
         #topNav.show {
@@ -324,7 +332,7 @@
         }
 
         .nav-glass {
-            background: rgba(8,12,18,.65) !important;
+            background: rgba(8,12,18,.72) !important;
             -webkit-backdrop-filter: blur(16px);
             backdrop-filter: blur(16px);
             border: 1px solid rgba(255,255,255,.08) !important;
@@ -332,7 +340,8 @@
 
         .nav-glass a {
             position: relative;
-            padding: .25rem .1rem;
+            padding: .2rem .05rem;
+            white-space: nowrap;
         }
 
         .nav-glass a::after {
@@ -499,10 +508,10 @@
     <!-- === [REMOVER-HALTER-FIM] === -->
 
     <div id="topNav" aria-hidden="true">
-        <nav class="max-w-4xl mx-auto w-full nav-glass rounded-full px-5 py-3 shadow-2xl flex flex-wrap justify-center gap-6 text-sm font-semibold text-gray-300">
+        <nav class="mx-auto w-full nav-glass rounded-full px-3 py-2 sm:px-5 sm:py-3 shadow-2xl flex flex-wrap sm:flex-nowrap justify-center items-center gap-x-2.5 gap-y-1 sm:gap-6 text-[11px] sm:text-sm font-semibold text-gray-300">
             <a href="#historia" class="hover:text-[#98cc19] transition">Quem Sou</a>
             <!-- <a href="#metodo" class="hover:text-[#98cc19] transition">O Método</a> -->
-            <a href="#modalidades" class="hover:text-[#98cc19] transition">Modalidades e Planos</a>
+            <a href="#modalidades" class="hover:text-[#98cc19] transition">Planos</a>
             <a href="#resultados" class="hover:text-[#98cc19] transition">Resultados</a>
             <!-- <a href="#planilhas" class="hover:text-[#98cc19] transition">Planilhas</a> -->
             <a href="#relatos" class="hover:text-[#98cc19] transition">Relatos</a>
