@@ -22,10 +22,19 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --severo-bg-black: #000000;
+            --severo-bg-dark: #030712;
+            --severo-bg-navy: #182433;
+            --severo-lime: #98cc19;
+            --severo-lime-hover: #84b812;
+            --severo-red: #ef4444;
+        }
+
         body {
             font-family: 'Montserrat', sans-serif;
             position: relative;
-            background-color: #030712;
+            background-color: var(--severo-bg-black);
             overflow-x: hidden;
         }
 
@@ -54,20 +63,28 @@
         }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #030712; }
-        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #374151; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #182433; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #98cc19; }
+
         .hero-bg {
-            background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.88));
+            background: linear-gradient(rgba(0,0,0,0.74), rgba(0,0,0,0.90));
             background-size: cover;
             background-position: center;
         }
+
+        .text-lime-severo { color: #98cc19; }
+        .bg-lime-severo { background-color: #98cc19; }
+        .bg-lime-severo:hover { background-color: #84b812; }
+        .border-lime-severo { border-color: #98cc19; }
+        .ring-lime-severo:focus { border-color: #98cc19; }
+        .bg-navy-severo { background-color: #182433; }
     </style>
 </head>
-<body class="bg-gray-950/80 text-gray-100 min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-gray-950">
+<body class="bg-black/80 text-white min-h-screen flex flex-col justify-between selection:bg-[#98cc19] selection:text-black">
 
     <!-- Hero Section com a Logo Grande e Menu Logo Abaixo -->
-    <section class="hero-bg min-h-screen flex flex-col justify-between pt-6 pb-6 px-6 text-center border-b border-gray-800/80">
+    <section class="hero-bg min-h-screen flex flex-col justify-between pt-6 pb-6 px-6 text-center border-b border-[#182433]">
         <div></div>
 
         <!-- Conteúdo Principal do Hero -->
@@ -75,23 +92,23 @@
             <div class="flex justify-center">
                 <img src="logo.png" alt="Severo Personal Trainer" class="w-64 h-64 sm:w-[28rem] sm:h-[28rem] object-contain drop-shadow-2xl">
             </div>
-            <span class="text-amber-400 font-semibold tracking-widest uppercase text-xs bg-amber-400/10 px-4 py-1.5 rounded-full border border-amber-400/20 inline-block drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">Treine com Propósito • Resultados de Verdade</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold mb-3 leading-tight text-white tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Investimento em Você, Resultados para a Vida</h1>
-            <p class="text-base md:text-lg text-gray-100 font-bold mb-6 max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">Consultoria online e treinamento presencial com planos personalizados, acompanhamento contínuo e suporte direto.</p>
+            <span class="text-lime-severo font-bold tracking-widest uppercase text-xs bg-[#98cc19]/10 px-4 py-1.5 rounded-full border border-[#98cc19]/30 inline-block drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">Treine com Propósito • Resultados de Verdade</span>
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-3 leading-tight text-white tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Investimento em Você, <span class="text-lime-severo">Resultados para a Vida</span></h1>
+            <p class="text-base md:text-lg text-gray-200 font-bold mb-6 max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">Consultoria online e treinamento presencial com planos personalizados, acompanhamento contínuo e suporte direto.</p>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#modalidades" class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-8 py-3.5 rounded-xl transition shadow-xl text-base">Conhecer Modalidades</a>
-                <a href="#duvidas" class="border-2 border-amber-400 text-amber-400 hover:bg-amber-400 hover:text-gray-950 font-bold px-8 py-3.5 rounded-xl transition text-base">Tirar Dúvidas</a>
+                <a href="#modalidades" class="bg-lime-severo text-black font-extrabold px-8 py-3.5 rounded-xl transition shadow-xl text-base">Conhecer Modalidades</a>
+                <a href="#duvidas" class="border-2 border-[#98cc19] text-lime-severo hover:bg-[#98cc19] hover:text-black font-bold px-8 py-3.5 rounded-xl transition text-base">Tirar Dúvidas</a>
             </div>
         </div>
 
         <!-- Menu de Navegação Abaixo do Hero -->
-        <nav class="max-w-4xl mx-auto w-full bg-gray-950/90 backdrop-blur border border-gray-800 rounded-2xl p-3 mt-4 flex flex-wrap justify-center gap-6 text-sm font-semibold text-gray-300">
-            <a href="#historia" class="hover:text-amber-400 transition">Quem Sou</a>
-            <a href="#metodo" class="hover:text-amber-400 transition">O Método</a>
-            <a href="#modalidades" class="hover:text-amber-400 transition">Modalidades e Planos</a>
-            <a href="#planilhas" class="hover:text-amber-400 transition">Planilhas</a>
-            <a href="#relatos" class="hover:text-amber-400 transition">Relatos</a>
-            <a href="#duvidas" class="text-amber-400 hover:underline">Tirar Dúvidas</a>
+        <nav class="max-w-4xl mx-auto w-full bg-black/90 backdrop-blur border border-[#182433] rounded-2xl p-3 mt-4 flex flex-wrap justify-center gap-6 text-sm font-semibold text-gray-300">
+            <a href="#historia" class="hover:text-[#98cc19] transition">Quem Sou</a>
+            <a href="#metodo" class="hover:text-[#98cc19] transition">O Método</a>
+            <a href="#modalidades" class="hover:text-[#98cc19] transition">Modalidades e Planos</a>
+            <a href="#planilhas" class="hover:text-[#98cc19] transition">Planilhas</a>
+            <a href="#relatos" class="hover:text-[#98cc19] transition">Relatos</a>
+            <a href="#duvidas" class="text-lime-severo hover:underline">Tirar Dúvidas</a>
         </nav>
     </section>
 
@@ -99,35 +116,35 @@
     <main id="mainSectionsContainer" class="max-w-7xl mx-auto w-full px-6 py-6 space-y-8 flex-grow">
 
         <!-- SECÇÃO: QUEM SOU -->
-        <section id="historia" data-section-id="historia" class="py-6 bg-gray-950/90 backdrop-blur border border-gray-800/80 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <section id="historia" data-section-id="historia" class="py-6 bg-black/90 backdrop-blur border border-[#182433] rounded-3xl p-6 sm:p-10 shadow-2xl">
             <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 items-center">
                 <div>
-                    <span class="text-amber-400 font-semibold tracking-widest uppercase text-xs bg-amber-400/10 px-4 py-1.5 rounded-full border border-amber-400/20 inline-block mb-3">Quem sou</span>
+                    <span class="text-lime-severo font-bold tracking-widest uppercase text-xs bg-[#98cc19]/10 px-4 py-1.5 rounded-full border border-[#98cc19]/30 inline-block mb-3">Quem sou</span>
                     <h2 class="text-3xl font-extrabold text-white mb-1">Severo</h2>
                     <p class="text-xs font-bold text-gray-400 tracking-wider mb-5">PERSONAL TRAINER & CONSULTORIA</p>
                     <p class="text-gray-300 mb-4 leading-relaxed text-sm sm:text-base" id="siteBioP1">Treinos estruturados com foco em disciplina, execução correta, estética, força e evolução constante — tanto na consultoria online quanto no atendimento presencial.</p>
                     <p class="text-gray-300 mb-5 leading-relaxed text-sm sm:text-base" id="siteBioP2">Cada plano é montado de acordo com a sua rotina, objetivos, nível atual e disponibilidade, com ajustes contínuos e suporte direto para manter a constância.</p>
-                    <div class="grid grid-cols-2 gap-4 border-t border-gray-800 pt-5 text-xs">
-                        <div class="bg-gray-900/80 p-3 rounded-xl border border-gray-800">
-                            <span class="block font-bold text-amber-400 mb-0.5">Segurança e Sigilo</span>
-                            <span class="text-gray-400">Acompanhamento responsável</span>
+                    <div class="grid grid-cols-2 gap-4 border-t border-[#182433] pt-5 text-xs">
+                        <div class="bg-navy-severo/60 p-3 rounded-xl border border-[#182433]">
+                            <span class="block font-bold text-lime-severo mb-0.5">Segurança e Sigilo</span>
+                            <span class="text-gray-300">Acompanhamento responsável</span>
                         </div>
-                        <div class="bg-gray-900/80 p-3 rounded-xl border border-gray-800">
-                            <span class="block font-bold text-emerald-400 mb-0.5">Evolução Constante</span>
-                            <span class="text-gray-400">Disciplina, foco e resultado</span>
+                        <div class="bg-navy-severo/60 p-3 rounded-xl border border-[#182433]">
+                            <span class="block font-bold text-lime-severo mb-0.5">Evolução Constante</span>
+                            <span class="text-gray-300">Disciplina, foco e resultado</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Filosofia e Política de Agendamento -->
-                <div class="bg-gray-900/90 p-6 sm:p-8 rounded-2xl border border-gray-800 shadow-xl space-y-4">
+                <div class="bg-navy-severo/55 p-6 sm:p-8 rounded-2xl border border-[#182433] shadow-xl space-y-4">
                     <h3 class="text-xl font-bold mb-2 text-white">Compromisso & Regras</h3>
-                    <p class="text-gray-300 mb-3 leading-relaxed italic text-sm" id="siteBioCitacao">"Treine com propósito. Resultados de verdade com disciplina, foco e acompanhamento contínuo."</p>
-                    <ul class="space-y-2.5 text-gray-300 text-sm">
-                        <li class="flex items-start gap-3 text-amber-400">✓ <span class="text-gray-300">Treinamento personalizado e ajustes conforme evolução</span></li>
-                        <li class="flex items-start gap-3 text-amber-400">✓ <span class="text-gray-300">Flexibilidade de horários e suporte direto</span></li>
-                        <li class="flex items-start gap-3 text-amber-400">✓ <span class="text-gray-300">Descontos exclusivos para planos semanal, quinzenal ou mensal</span></li>
-                        <li class="flex items-start gap-3 text-rose-400">! <span class="text-gray-300"><strong class="text-white">Aviso (24h):</strong> cancelamentos ou remarcações devem ser solicitados com no mínimo <strong class="text-rose-400">24h de antecedência</strong>; fora do prazo, a aula é considerada realizada e cobrada normalmente.</span></li>
+                    <p class="text-gray-200 mb-3 leading-relaxed italic text-sm" id="siteBioCitacao">"Treine com propósito. Resultados de verdade com disciplina, foco e acompanhamento contínuo."</p>
+                    <ul class="space-y-2.5 text-gray-200 text-sm">
+                        <li class="flex items-start gap-3 text-lime-severo">✓ <span class="text-gray-200">Treinamento personalizado e ajustes conforme evolução</span></li>
+                        <li class="flex items-start gap-3 text-lime-severo">✓ <span class="text-gray-200">Flexibilidade de horários e suporte direto</span></li>
+                        <li class="flex items-start gap-3 text-lime-severo">✓ <span class="text-gray-200">Descontos exclusivos para planos semanal, quinzenal ou mensal</span></li>
+                        <li class="flex items-start gap-3 text-red-500 font-semibold">! <span class="text-gray-200 font-normal"><strong class="text-white">Aviso importante:</strong> cancelamentos ou remarcações devem ser solicitados com no mínimo <strong class="text-red-500">24h de antecedência</strong>; fora desse prazo, a aula é considerada realizada e cobrada normalmente.</span></li>
                     </ul>
                 </div>
             </div>
@@ -136,7 +153,7 @@
         <!-- SECÇÃO: O MÉTODO -->
         <section id="metodo" data-section-id="metodo" class="py-6 space-y-6">
             <div class="text-center">
-                <span class="text-amber-400 font-semibold tracking-widest uppercase text-xs bg-amber-400/10 px-4 py-1.5 rounded-full border border-amber-400/20 inline-block drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">Metodologia Severo</span>
+                <span class="text-lime-severo font-bold tracking-widest uppercase text-xs bg-[#98cc19]/10 px-4 py-1.5 rounded-full border border-[#98cc19]/30 inline-block drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">Metodologia Severo</span>
             </div>
             <div id="dynamicCarouselsContainer" class="space-y-6">
                 <!-- Preenchido via JavaScript -->
@@ -147,11 +164,11 @@
         <section id="modalidades" data-section-id="modalidades" class="py-6 space-y-6">
             <div class="max-w-6xl mx-auto">
                 <div class="text-center mb-8 space-y-2">
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Consultoria Online & Presencial</h2>
-                    <p class="text-sm font-bold text-gray-100 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] max-w-xl mx-auto">Planos e valores para você treinar com propósito e acompanhamento real.</p>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Consultoria <span class="text-lime-severo">Online & Presencial</span></h2>
+                    <p class="text-sm font-bold text-gray-200 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] max-w-xl mx-auto">Planos e valores para você treinar com propósito e acompanhamento real.</p>
                 </div>
                 <div id="publicModalidadesContainer" class="grid md:grid-cols-2 gap-6">
-                    <p class="text-xs text-gray-500 italic col-span-full text-center py-4">A carregar modalidades...</p>
+                    <p class="text-xs text-gray-400 italic col-span-full text-center py-4">A carregar modalidades...</p>
                 </div>
             </div>
         </section>
@@ -160,12 +177,12 @@
         <section id="planilhas" data-section-id="planilhas" class="py-6 space-y-6">
             <div class="max-w-6xl mx-auto">
                 <div class="text-center mb-8 space-y-2">
-                    <span class="text-amber-400 font-semibold tracking-widest uppercase text-xs bg-amber-400/10 px-4 py-1.5 rounded-full border border-amber-400/20 inline-block drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">Materiais Prontos</span>
+                    <span class="text-lime-severo font-bold tracking-widest uppercase text-xs bg-[#98cc19]/10 px-4 py-1.5 rounded-full border border-[#98cc19]/30 inline-block drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">Materiais Prontos</span>
                     <h3 class="text-3xl md:text-4xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Planilhas de Treino</h3>
-                    <p class="text-sm font-bold text-gray-100 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] max-w-xl mx-auto">Adquira planilhas especializadas desenvolvidas para acelerar os seus ganhos.</p>
+                    <p class="text-sm font-bold text-gray-200 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] max-w-xl mx-auto">Adquira planilhas especializadas desenvolvidas para acelerar os seus ganhos.</p>
                 </div>
                 <div id="publicSpreadsheetsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <p class="text-xs text-gray-500 italic col-span-full text-center py-4">A carregar planilhas disponíveis...</p>
+                    <p class="text-xs text-gray-400 italic col-span-full text-center py-4">A carregar planilhas disponíveis...</p>
                 </div>
             </div>
         </section>
@@ -174,40 +191,40 @@
         <section id="relatos" data-section-id="relatos" class="py-6 space-y-6">
             <div class="max-w-3xl mx-auto space-y-6 text-center">
                 <div class="space-y-2">
-                    <h3 class="text-3xl md:text-4xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] leading-tight">Relatos de Alunas e<br>Alunos</h3>
-                    <p class="text-sm font-bold text-gray-100 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">Veja o que dizem quem já treina com acompanhamento Severo.</p>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] leading-tight">Relatos de Alunas e<br><span class="text-lime-severo">Alunos</span></h3>
+                    <p class="text-sm font-bold text-gray-200 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">Veja o que dizem quem já treina com acompanhamento Severo.</p>
                 </div>
 
-                <div class="relative bg-gray-950/90 backdrop-blur border border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl min-h-[220px] flex flex-col justify-between text-left">
-                    <button type="button" onclick="changeTestimonialSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/80 hover:bg-amber-500 text-amber-400 hover:text-gray-950 w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg z-30 transition border border-amber-500/30 shadow-xl cursor-pointer">&#10094;</button>
-                    <button type="button" onclick="changeTestimonialSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/80 hover:bg-amber-500 text-amber-400 hover:text-gray-950 w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg z-30 transition border border-amber-500/30 shadow-xl cursor-pointer">&#10095;</button>
+                <div class="relative bg-black/90 backdrop-blur border border-[#182433] rounded-3xl p-6 sm:p-10 shadow-2xl min-h-[220px] flex flex-col justify-between text-left">
+                    <button type="button" onclick="changeTestimonialSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/90 hover:bg-[#98cc19] text-lime-severo hover:text-black w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg z-30 transition border border-[#98cc19]/40 shadow-xl cursor-pointer">&#10094;</button>
+                    <button type="button" onclick="changeTestimonialSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/90 hover:bg-[#98cc19] text-lime-severo hover:text-black w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg z-30 transition border border-[#98cc19]/40 shadow-xl cursor-pointer">&#10095;</button>
 
                     <div id="testimonialSlideContainer" class="px-6 sm:px-10 space-y-3">
-                        <p class="text-xs text-gray-500 italic text-center">A carregar relatos...</p>
+                        <p class="text-xs text-gray-400 italic text-center">A carregar relatos...</p>
                     </div>
 
-                    <div id="testimonialCounter" class="text-xs text-gray-500 pt-4 text-center">0 / 0</div>
+                    <div id="testimonialCounter" class="text-xs text-gray-400 pt-4 text-center">0 / 0</div>
                 </div>
 
                 <div class="pt-1">
-                    <button onclick="openTestimonialModal()" class="inline-block border border-amber-400 text-amber-400 hover:bg-amber-400 hover:text-gray-950 font-semibold px-6 py-3 rounded-xl transition text-sm cursor-pointer shadow-lg">Deixar meu Relato / Depoimento</button>
+                    <button onclick="openTestimonialModal()" class="inline-block border border-[#98cc19] text-lime-severo hover:bg-[#98cc19] hover:text-black font-semibold px-6 py-3 rounded-xl transition text-sm cursor-pointer shadow-lg">Deixar meu Relato / Depoimento</button>
                 </div>
             </div>
         </section>
 
         <!-- SECÇÃO: DÚVIDAS E CONTATO -->
-        <section id="duvidas" data-section-id="duvidas" class="bg-gray-950/90 backdrop-blur border border-gray-800 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-2xl">
+        <section id="duvidas" data-section-id="duvidas" class="bg-black/90 backdrop-blur border border-[#182433] rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-2xl">
             <div class="max-w-xl mx-auto space-y-3">
-                <h3 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Garanta Seu Horário ou Plano</h3>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Garanta Seu <span class="text-lime-severo">Horário ou Plano</span></h3>
                 <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
-                    Consulte planos, condições e disponibilidade de vagas. Lembre-se: remarcações ou cancelamentos exigem no mínimo <strong class="text-rose-400">24h de antecedência</strong>.
+                    Consulte planos, condições e disponibilidade de vagas. Lembre-se: remarcações ou cancelamentos exigem no mínimo <strong class="text-red-500">24h de antecedência</strong>.
                 </p>
             </div>
             <div class="max-w-md mx-auto space-y-3 pt-1">
-                <a href="https://wa.me/5551980161186?text=Olá%20Severo,%20gostaria%20de%20consultar%20planos%20e%20condições!" target="_blank" class="block w-full bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold py-4 rounded-2xl transition shadow-xl text-base">
+                <a href="https://wa.me/5551980161186?text=Olá%20Severo,%20gostaria%20de%20consultar%20planos%20e%20condições!" target="_blank" class="block w-full bg-lime-severo text-black font-extrabold py-4 rounded-2xl transition shadow-xl text-base">
                     Chamar no WhatsApp
                 </a>
-                <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" class="block w-full bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-bold py-4 rounded-2xl transition shadow-xl text-base">
+                <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" class="block w-full bg-navy-severo hover:bg-[#223247] border border-[#98cc19]/40 text-white font-bold py-4 rounded-2xl transition shadow-xl text-base">
                     Instagram Oficial
                 </a>
             </div>
@@ -216,29 +233,29 @@
     </main>
 
     <!-- MODAL SOBRE PLANILHA -->
-    <div id="spreadsheetModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8 max-w-md w-full relative shadow-2xl space-y-6">
+    <div id="spreadsheetModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-black border border-[#182433] rounded-3xl p-6 sm:p-8 max-w-md w-full relative shadow-2xl space-y-6">
             <button onclick="closeSpreadsheetModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl font-bold cursor-pointer">&times;</button>
             <div>
-                <span class="bg-amber-400/10 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-400/20">Detalhes da Planilha</span>
+                <span class="bg-[#98cc19]/10 text-lime-severo text-xs font-bold px-2.5 py-1 rounded-lg border border-[#98cc19]/30">Detalhes da Planilha</span>
                 <h3 class="text-2xl font-bold text-white mt-2" id="modalSpreadsheetTitle">Nome da Planilha</h3>
-                <p class="text-amber-400 font-extrabold text-xl mt-1" id="modalSpreadsheetPrice">R$ 29,90</p>
+                <p class="text-lime-severo font-extrabold text-xl mt-1" id="modalSpreadsheetPrice">R$ 29,90</p>
             </div>
             <p class="text-gray-300 text-sm leading-relaxed" id="modalSpreadsheetDesc">Descrição detalhada da planilha.</p>
-            <div class="pt-4 border-t border-gray-800 flex gap-3">
-                <button type="button" onclick="openPixModal()" class="w-full bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold py-3.5 rounded-xl transition shadow-lg text-sm cursor-pointer">Comprar</button>
+            <div class="pt-4 border-t border-[#182433] flex gap-3">
+                <button type="button" onclick="openPixModal()" class="w-full bg-lime-severo text-black font-extrabold py-3.5 rounded-xl transition shadow-lg text-sm cursor-pointer">Comprar</button>
             </div>
         </div>
     </div>
 
     <!-- SEGUNDA MODAL: QR CODE PIX, COPIA E COLA E COMPROVANTE VIA WHATSAPP -->
-    <div id="pixModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8 max-w-md w-full relative shadow-2xl space-y-4 text-center">
+    <div id="pixModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-black border border-[#182433] rounded-3xl p-6 sm:p-8 max-w-md w-full relative shadow-2xl space-y-4 text-center">
             <button onclick="closePixModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl font-bold cursor-pointer">&times;</button>
             <div>
-                <span class="bg-emerald-500/15 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-emerald-500/30">Pagamento Pix</span>
+                <span class="bg-[#98cc19]/15 text-lime-severo text-xs font-bold px-2.5 py-1 rounded-lg border border-[#98cc19]/30">Pagamento Pix</span>
                 <h3 class="text-xl font-bold text-white mt-2" id="pixModalTitle">Nome da Planilha</h3>
-                <p class="text-amber-400 font-extrabold text-2xl mt-1" id="pixModalPrice">R$ 29,90</p>
+                <p class="text-lime-severo font-extrabold text-2xl mt-1" id="pixModalPrice">R$ 29,90</p>
             </div>
             <div class="bg-white p-3 rounded-2xl inline-block shadow-inner">
                 <img id="pixQrCodeImg" src="" alt="QR Code Pix" class="w-36 h-36 mx-auto object-contain">
@@ -247,13 +264,13 @@
                 Escaneie o QR Code ou copie o código Pix Copia e Cola abaixo para efetuar o pagamento com o valor correto:
             </p>
 
-            <div class="flex items-center gap-2 bg-gray-900 border border-gray-800 rounded-xl p-2">
+            <div class="flex items-center gap-2 bg-navy-severo/60 border border-[#182433] rounded-xl p-2">
                 <input type="text" id="pixKeyInput" readonly class="w-full bg-transparent text-gray-200 text-xs px-2 focus:outline-none select-all font-mono">
-                <button type="button" onclick="copyPixKey()" id="copyPixBtn" class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-3.5 py-2 rounded-lg text-xs transition whitespace-nowrap cursor-pointer">Copiar Pix</button>
+                <button type="button" onclick="copyPixKey()" id="copyPixBtn" class="bg-lime-severo text-black font-bold px-3.5 py-2 rounded-lg text-xs transition whitespace-nowrap cursor-pointer">Copiar Pix</button>
             </div>
 
             <div class="pt-1">
-                <a id="whatsappPixLink" href="#" target="_blank" class="block w-full bg-emerald-500 hover:bg-emerald-600 text-gray-950 font-extrabold py-3.5 rounded-xl transition shadow-lg text-sm">
+                <a id="whatsappPixLink" href="#" target="_blank" class="block w-full bg-lime-severo text-black font-extrabold py-3.5 rounded-xl transition shadow-lg text-sm">
                     Concluir via WhatsApp com comprovante pix 📱
                 </a>
             </div>
@@ -261,37 +278,37 @@
     </div>
 
     <!-- MODAL DE DEPOIMENTO -->
-    <div id="testimonialModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8 max-w-md w-full relative shadow-2xl">
+    <div id="testimonialModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-black border border-[#182433] rounded-3xl p-6 sm:p-8 max-w-md w-full relative shadow-2xl">
             <button onclick="closeTestimonialModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl font-bold cursor-pointer">&times;</button>
             <h3 class="text-2xl font-bold mb-2 text-white">Deixar o seu Relato</h3>
             <p class="text-gray-400 text-sm mb-6">Partilhe a sua experiência. O depoimento será analisado antes de aparecer no site.</p>
             <form onsubmit="submitTestimonial(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Nome Completo</label>
-                    <input type="text" id="clientName" required class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm" placeholder="Ex: Ana Silva">
+                    <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Nome Completo</label>
+                    <input type="text" id="clientName" required class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-3 text-white focus:outline-none ring-lime-severo text-sm" placeholder="Ex: Ana Silva">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Serviço Contratado</label>
-                    <select id="clientService" required class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm">
+                    <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Serviço Contratado</label>
+                    <select id="clientService" required class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-3 text-white focus:outline-none ring-lime-severo text-sm">
                         <option value="Consultoria Online">Consultoria Online</option>
                         <option value="Consultoria Presencial">Consultoria Presencial</option>
                         <option value="Planilha de Treino">Planilha de Treino</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">O seu Relato</label>
-                    <textarea id="clientMessage" required rows="4" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm resize-none" placeholder="Conte como foi a sua evolução..."></textarea>
+                    <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">O seu Relato</label>
+                    <textarea id="clientMessage" required rows="4" class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-3 text-white focus:outline-none ring-lime-severo text-sm resize-none" placeholder="Conte como foi a sua evolução..."></textarea>
                 </div>
-                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold py-3.5 rounded-xl transition shadow-xl text-base mt-2 cursor-pointer">Enviar Depoimento</button>
+                <button type="submit" class="w-full bg-lime-severo text-black font-extrabold py-3.5 rounded-xl transition shadow-xl text-base mt-2 cursor-pointer">Enviar Depoimento</button>
             </form>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="bg-gray-950/90 backdrop-blur border-t border-gray-800 py-6 text-center text-xs text-gray-500 space-y-1.5">
+    <footer class="bg-black/90 backdrop-blur border-t border-[#182433] py-6 text-center text-xs text-gray-400 space-y-1.5">
         <p>&copy; 2026 Severo Personal Trainer. Todos os direitos reservados.</p>
-        <p class="text-gray-600">Powered by <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" class="text-gray-400 hover:text-amber-400 transition">CS Code Solutions</a></p>
+        <p class="text-gray-500">Powered by <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" class="text-gray-300 hover:text-[#98cc19] transition">CS Code Solutions</a></p>
     </footer>
 
     <!-- Script Firebase e Lógica Pública -->
@@ -412,28 +429,24 @@
 
                 container.innerHTML = '';
                 methods.forEach(m => {
-                    let plansHTML = '';
+                    let plansHTML = `<div class="grid grid-cols-1 ${m.plans && m.plans.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-2.5 pt-2">`;
                     if (m.plans && Array.isArray(m.plans)) {
-                        plansHTML = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">`;
-                        if (m.plans.length === 2) {
-                            plansHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">`;
-                        }
                         m.plans.forEach(p => {
                             plansHTML += `
-                                <div class="bg-gray-900/90 border border-gray-800 rounded-2xl p-3.5 space-y-1">
-                                    <span class="block text-[11px] font-bold uppercase text-amber-400">${p.name}</span>
+                                <div class="bg-navy-severo/65 border border-[#182433] rounded-2xl p-3.5 space-y-1">
+                                    <span class="block text-[11px] font-bold uppercase text-lime-severo">${p.name}</span>
                                     <span class="block text-lg font-extrabold text-white">${p.price}</span>
-                                    <span class="block text-[11px] text-gray-400 leading-snug">${p.note}</span>
+                                    <span class="block text-[11px] text-gray-300 leading-snug">${p.note}</span>
                                 </div>
                             `;
                         });
-                        plansHTML += `</div>`;
                     }
+                    plansHTML += `</div>`;
 
                     let itemsHTML = '';
                     if (m.items && Array.isArray(m.items)) {
                         m.items.forEach(item => {
-                            itemsHTML += `<li class="flex items-start gap-2 text-gray-300 text-sm"><span class="text-amber-400">✓</span> <span>${item}</span></li>`;
+                            itemsHTML += `<li class="flex items-start gap-2 text-gray-200 text-sm"><span class="text-lime-severo">✓</span> <span>${item}</span></li>`;
                         });
                     }
 
@@ -441,18 +454,18 @@
                     const whatsappMsg = encodeURIComponent(`Olá Severo, gostaria de saber mais sobre ${m.title}.`);
 
                     const cardHTML = `
-                        <div class="bg-gray-950 p-6 sm:p-8 rounded-3xl border border-gray-800 flex flex-col justify-between hover:border-amber-500/50 transition shadow-2xl space-y-6">
+                        <div class="bg-black/95 p-6 sm:p-8 rounded-3xl border border-[#182433] flex flex-col justify-between hover:border-[#98cc19]/60 transition shadow-2xl space-y-6">
                             <div class="space-y-4">
-                                <span class="bg-amber-400/10 text-amber-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-amber-400/20 inline-block">${badge}</span>
+                                <span class="bg-[#98cc19]/10 text-lime-severo text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-[#98cc19]/30 inline-block">${badge}</span>
                                 <h3 class="text-2xl font-bold text-white">${m.title}</h3>
-                                <p class="text-gray-400 text-sm leading-relaxed">${m.desc}</p>
+                                <p class="text-gray-300 text-sm leading-relaxed">${m.desc}</p>
                                 ${plansHTML}
-                                <ul class="space-y-2 pt-3 border-t border-gray-800/60">
+                                <ul class="space-y-2 pt-3 border-t border-[#182433]">
                                     ${itemsHTML}
                                 </ul>
                             </div>
                             <div>
-                                <a href="https://wa.me/5551980161186?text=${whatsappMsg}" target="_blank" class="w-full bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold py-3.5 rounded-xl text-center transition block shadow-lg text-sm">${m.btn || 'Tirar Dúvidas'}</a>
+                                <a href="https://wa.me/5551980161186?text=${whatsappMsg}" target="_blank" class="w-full bg-lime-severo text-black font-extrabold py-3.5 rounded-xl text-center transition block shadow-lg text-sm">${m.btn || 'Tirar Dúvidas'}</a>
                             </div>
                         </div>
                     `;
@@ -460,7 +473,7 @@
                 });
             } catch (err) {
                 console.error("Erro ao carregar modalidades públicas:", err);
-                container.innerHTML = '<p class="text-xs text-rose-500 italic col-span-full text-center py-4">Erro ao carregar modalidades.</p>';
+                container.innerHTML = '<p class="text-xs text-red-500 italic col-span-full text-center py-4">Erro ao carregar modalidades.</p>';
             }
         }
 
@@ -512,15 +525,15 @@
                         <div class="max-w-sm mx-auto space-y-4">
                             <div class="text-center space-y-2">
                                 <h4 class="text-2xl sm:text-3xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">${group.title}</h4>
-                                <p class="text-sm font-bold text-gray-100 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">${group.desc}</p>
+                                <p class="text-sm font-bold text-gray-200 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">${group.desc}</p>
                             </div>
-                            <div id="carousel-frame-${index}" class="relative max-w-sm mx-auto h-[450px] sm:h-[500px] bg-black rounded-3xl overflow-hidden border border-gray-800 flex items-center justify-center p-4 shadow-2xl select-none">
-                                <button type="button" onclick="manualChangeSlide(${index}, -1)" class="absolute left-4 bottom-6 bg-black/80 hover:bg-amber-500 text-amber-400 hover:text-gray-950 w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg z-30 transition border border-amber-500/30 shadow-xl cursor-pointer">&#10094;</button>
-                                <button type="button" onclick="manualChangeSlide(${index}, 1)" class="absolute right-4 bottom-6 bg-black/80 hover:bg-amber-500 text-amber-400 hover:text-gray-950 w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg z-30 transition border border-amber-500/30 shadow-xl cursor-pointer">&#10095;</button>
+                            <div id="carousel-frame-${index}" class="relative max-w-sm mx-auto h-[450px] sm:h-[500px] bg-black rounded-3xl overflow-hidden border border-[#182433] flex items-center justify-center p-4 shadow-2xl select-none">
+                                <button type="button" onclick="manualChangeSlide(${index}, -1)" class="absolute left-4 bottom-6 bg-black/90 hover:bg-[#98cc19] text-lime-severo hover:text-black w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg z-30 transition border border-[#98cc19]/40 shadow-xl cursor-pointer">&#10094;</button>
+                                <button type="button" onclick="manualChangeSlide(${index}, 1)" class="absolute right-4 bottom-6 bg-black/90 hover:bg-[#98cc19] text-lime-severo hover:text-black w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg z-30 transition border border-[#98cc19]/40 shadow-xl cursor-pointer">&#10095;</button>
                                 ${itemsHTML}
                             </div>
                             <div class="text-center pt-1">
-                                <a href="https://wa.me/5551980161186?text=Olá%20Severo,%20tenho%20dúvida%20sobre%20o%20método%20e%20os%20planos!" target="_blank" class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-8 py-3.5 rounded-xl transition shadow-xl text-base inline-block">Tirar Dúvidas sobre o Método</a>
+                                <a href="https://wa.me/5551980161186?text=Olá%20Severo,%20tenho%20dúvida%20sobre%20o%20método%20e%20os%20planos!" target="_blank" class="bg-lime-severo text-black font-extrabold px-8 py-3.5 rounded-xl transition shadow-xl text-base inline-block">Tirar Dúvidas sobre o Método</a>
                             </div>
                         </div>
                     `;
@@ -608,30 +621,30 @@
                 const querySnapshot = await getDocs(collection(db, "spreadsheets"));
                 container.innerHTML = '';
                 if (querySnapshot.empty) {
-                    container.innerHTML = '<p class="text-xs text-gray-500 italic col-span-full text-center py-4">Nenhuma planilha disponível no momento.</p>';
+                    container.innerHTML = '<p class="text-xs text-gray-400 italic col-span-full text-center py-4">Nenhuma planilha disponível no momento.</p>';
                     return;
                 }
                 querySnapshot.forEach((docSnap) => {
                     const s = docSnap.data();
                     const price = s.price || "R$ 29,90";
                     const cardHTML = `
-                        <div class="bg-gray-950 p-6 sm:p-8 rounded-3xl border border-gray-800 flex flex-col justify-between hover:border-amber-500/50 transition shadow-2xl">
+                        <div class="bg-black/95 p-6 sm:p-8 rounded-3xl border border-[#182433] flex flex-col justify-between hover:border-[#98cc19]/60 transition shadow-2xl">
                             <div>
-                                <span class="bg-amber-400/10 text-amber-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-amber-400/20">PLANILHA</span>
+                                <span class="bg-[#98cc19]/10 text-lime-severo text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-[#98cc19]/30">PLANILHA</span>
                                 <div class="flex justify-between items-start gap-2 mt-3 mb-2">
                                     <h4 class="text-2xl font-bold text-white">${s.name}</h4>
-                                    <span class="text-amber-400 font-extrabold text-lg">${price}</span>
+                                    <span class="text-lime-severo font-extrabold text-lg">${price}</span>
                                 </div>
-                                <p class="text-gray-400 mb-5 text-sm leading-relaxed line-clamp-3">${s.description}</p>
+                                <p class="text-gray-300 mb-5 text-sm leading-relaxed line-clamp-3">${s.description}</p>
                             </div>
-                            <button type="button" onclick="openSpreadsheetModal('${encodeURIComponent(s.name)}', '${encodeURIComponent(s.description)}', '${encodeURIComponent(price)}')" class="w-full bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold py-3.5 rounded-xl text-center transition block shadow-lg text-sm cursor-pointer">Sobre a Planilha</button>
+                            <button type="button" onclick="openSpreadsheetModal('${encodeURIComponent(s.name)}', '${encodeURIComponent(s.description)}', '${encodeURIComponent(price)}')" class="w-full bg-lime-severo text-black font-extrabold py-3.5 rounded-xl text-center transition block shadow-lg text-sm cursor-pointer">Sobre a Planilha</button>
                         </div>
                     `;
                     container.insertAdjacentHTML('beforeend', cardHTML);
                 });
             } catch (err) {
                 console.error("Erro ao carregar planilhas públicas:", err);
-                container.innerHTML = '<p class="text-xs text-rose-500 italic col-span-full text-center py-4">Erro ao carregar planilhas.</p>';
+                container.innerHTML = '<p class="text-xs text-red-500 italic col-span-full text-center py-4">Erro ao carregar planilhas.</p>';
             }
         }
 
@@ -717,7 +730,7 @@
             const copyBtn = document.getElementById('copyPixBtn');
             if (copyBtn) {
                 copyBtn.textContent = "Copiar Pix";
-                copyBtn.className = "bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-3.5 py-2 rounded-lg text-xs transition whitespace-nowrap cursor-pointer";
+                copyBtn.className = "bg-lime-severo text-black font-bold px-3.5 py-2 rounded-lg text-xs transition whitespace-nowrap cursor-pointer";
             }
 
             const qrImg = document.getElementById('pixQrCodeImg');
@@ -740,11 +753,11 @@
 
             navigator.clipboard.writeText(pixInput.value).then(() => {
                 copyBtn.textContent = "Copiado! ✓";
-                copyBtn.className = "bg-emerald-500 text-gray-950 font-bold px-3.5 py-2 rounded-lg text-xs transition whitespace-nowrap cursor-pointer";
+                copyBtn.className = "bg-[#98cc19] text-black font-extrabold px-3.5 py-2 rounded-lg text-xs transition whitespace-nowrap cursor-pointer";
 
                 setTimeout(() => {
                     copyBtn.textContent = "Copiar Pix";
-                    copyBtn.className = "bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-3.5 py-2 rounded-lg text-xs transition whitespace-nowrap cursor-pointer";
+                    copyBtn.className = "bg-lime-severo text-black font-bold px-3.5 py-2 rounded-lg text-xs transition whitespace-nowrap cursor-pointer";
                 }, 3000);
             }).catch(err => {
                 alert('Erro ao copiar código Pix: ' + err);
@@ -785,7 +798,7 @@
                 renderTestimonialSlide();
             } catch (err) {
                 console.error("Erro ao carregar depoimentos públicos:", err);
-                container.innerHTML = '<p class="text-xs text-rose-500 italic text-center">Erro ao carregar relatos.</p>';
+                container.innerHTML = '<p class="text-xs text-red-500 italic text-center">Erro ao carregar relatos.</p>';
             }
         }
 
@@ -798,8 +811,8 @@
             container.innerHTML = `
                 <div class="space-y-3">
                     <p class="text-gray-200 italic text-base sm:text-lg leading-relaxed">"${t.message}"</p>
-                    <div class="pt-2 border-t border-gray-800/80">
-                        <span class="font-bold text-amber-400 block text-base">— ${t.name}</span>
+                    <div class="pt-2 border-t border-[#182433]">
+                        <span class="font-bold text-lime-severo block text-base">— ${t.name}</span>
                         <span class="text-xs text-gray-400 font-medium">${t.service || 'Aluno(a)'}</span>
                     </div>
                 </div>
