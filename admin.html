@@ -1,130 +1,79 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
-    <!-- Metadados Essenciais para SEO -->
-    <meta name="description" content="Diego Vasconcelos - Personal Trainer & Consultoria Online. Treinamento presencial e planos personalizados para otimizar os seus resultados.">
-    <meta name="keywords" content="personal trainer, consultoria online, treino presencial, emagrecimento, hipertrofia, team vasconcelos, porto alegre">
-    <meta name="author" content="Diego Vasconcelos">
-
-    <!-- Open Graph / Redes Sociais (WhatsApp, Facebook, Instagram) -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://SEU-LINK-AQUI.github.io/"> <!-- Cole aqui o link final do site -->
-    <meta property="og:title" content="Diego Vasconcelos | Personal Trainer & Consultoria">
-    <meta property="og:description" content="Supere seus limites com acompanhamento profissional. Treinamento presencial e consultoria online.">
-    <meta property="og:image" content="logo.png">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel Administrativo | Team Vasconcelos</title>
+    <title>Painel Administrativo | Severo Personal</title>
+
+    <!-- Metadados Essenciais para SEO -->
+    <meta name="description" content="Painel Administrativo - Severo Personal Trainer & Consultoria Online e Presencial.">
+    <meta name="keywords" content="severo personal, painel administrativo, consultoria online, treino presencial">
+    <meta name="author" content="Severo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://SEU-LINK-AQUI.github.io/">
+    <meta property="og:title" content="Painel Administrativo | Severo Personal">
+    <meta property="og:description" content="Gestão de depoimentos, modalidades, planilhas e conteúdos do Severo Personal.">
+    <meta property="og:image" content="logo.png">
+
     <!-- Ícone da Aba do Navegador -->
     <link rel="icon" type="image/png" href="logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <!-- Cropper.js CSS para a ferramenta de recorte -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
-    <style> 
-        body { font-family: 'Montserrat', sans-serif; } 
+    <style>
+        :root {
+            --severo-bg-black: #000000;
+            --severo-bg-dark: #030712;
+            --severo-bg-navy: #182433;
+            --severo-lime: #98cc19;
+            --severo-lime-hover: #84b812;
+            --severo-red: #ef4444;
+        }
+
+        body { font-family: 'Montserrat', sans-serif; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #030712; }
-        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #374151; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #182433; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #98cc19; }
 
-        /* Fundo responsivo para a tela de login */
-        .login-bg {
-            background: linear-gradient(rgba(3, 7, 18, 0.75), rgba(3, 7, 18, 0.9)), url('cel.jpeg');
-            background-size: cover;
-            background-position: center;
-        }
-        @media (min-width: 768px) {
-            .login-bg {
-                background: linear-gradient(rgba(3, 7, 18, 0.75), rgba(3, 7, 18, 0.9)), url('pc.jpeg');
-                background-size: cover;
-                background-position: center;
-            }
-        }
-
-        /* Efeito de LED reativo ao rato/toque na caixa de login */
-        .led-card {
-            position: relative;
-            border-radius: 1.5rem;
-            overflow: hidden;
-        }
-        .led-card::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            background: radial-gradient(
-                350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                rgba(245, 158, 11, 0.95),
-                rgba(245, 158, 11, 0.3) 45%,
-                rgba(245, 158, 11, 0.05) 70%,
-                transparent 90%
-            );
-            border-radius: inherit;
-            z-index: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease;
-        }
-        .led-card-inner {
-            position: relative;
-            background: #090d16;
-            border-radius: calc(1.5rem - 2px);
-            z-index: 1;
-        }
+        .text-lime-severo { color: #98cc19; }
+        .bg-lime-severo { background-color: #98cc19; }
+        .bg-lime-severo:hover { background-color: #84b812; }
+        .border-lime-severo { border-color: #98cc19; }
+        .bg-navy-severo { background-color: #182433; }
     </style>
 </head>
-<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-gray-950">
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-[#98cc19] selection:text-black">
 
-    <!-- ECRÃ DE LOGIN COM CONTA GOOGLE -->
-    <div id="loginContainer" class="fixed inset-0 z-50 flex items-center justify-center login-bg px-6">
-        <div id="loginCard" class="led-card p-[2px] max-w-md w-full shadow-2xl">
-            <div class="led-card-inner p-8 text-center space-y-6">
-                <div class="flex justify-center">
-                    <img src="logo.png" alt="Logo" class="w-20 h-20 object-contain">
-                </div>
-                <div>
-                    <h2 class="text-2xl font-bold text-white">Painel Administrativo</h2>
-                    <p class="text-gray-400 text-sm mt-1">Team Vasconcelos</p>
-                </div>
-                <p class="text-gray-300 text-xs leading-relaxed">Faça login com a sua conta Google autorizada para aceder à gestão completa do site.</p>
-                <button type="button" onclick="loginGoogle()" class="w-full bg-white hover:bg-gray-100 text-gray-900 font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-3 shadow-lg text-sm cursor-pointer">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24">
-                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.95H1.14v3.15C3.15 21.36 7.22 24 12 24z"/>
-                        <path fill="#FBBC05" d="M5.28 14.25c-.25-.72-.38-1.49-.38-2.25s.13-1.53.38-2.25V6.6H1.14C.41 8.08 0 9.75 0 12s.41 3.92 1.14 5.4l4.14-3.15z"/>
-                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.22 0 3.15 2.64 1.14 6.6l4.14 3.15c.95-2.84 3.6-4.95 6.72-4.95z"/>
-                    </svg>
-                    Entrar com Google
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- CONTEÚDO DO PAINEL -->
-    <div id="adminContent" class="hidden flex-grow flex flex-col justify-between">
+    <!-- CONTEÚDO DO PAINEL (MODO LOCAL ATIVO) -->
+    <div id="adminContent" class="flex-grow flex flex-col justify-between">
         <!-- Header do Painel -->
-        <header class="bg-gray-950 border-b border-gray-800 px-6 py-4">
-            <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <header class="bg-black border-b border-[#182433] px-6 py-4">
+            <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
                 <div class="flex items-center gap-3">
-                    <img src="logo.png" alt="Logo" class="w-10 h-10 object-contain">
+                    <img src="logo.png" alt="Logo Severo" class="w-10 h-10 object-contain">
                     <div>
                         <h1 class="font-bold text-lg text-white">Painel Administrativo</h1>
-                        <span class="text-xs text-amber-400">Team Vasconcelos</span>
+                        <span class="text-xs text-lime-severo font-semibold">Severo Personal • Modo Local</span>
                     </div>
                 </div>
-                <div class="flex items-center gap-4">
-                    <a href="index.html" target="_blank" class="text-sm bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-300 px-4 py-2 rounded-xl transition">Ver Site Principal</a>
-                    <button onclick="logout()" class="bg-rose-500/10 hover:bg-rose-500 text-rose-400 hover:text-white border border-rose-500/20 text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer">Sair</button>
+                <div class="flex items-center gap-3">
+                    <a href="index.html" target="_blank" class="text-sm bg-navy-severo/70 hover:bg-navy-severo border border-[#182433] text-gray-200 px-4 py-2 rounded-xl transition">Ver Site Principal</a>
+                    <button type="button" onclick="resetLocalData()" class="bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white border border-red-500/30 text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer">Resetar Dados Locais</button>
                 </div>
             </div>
         </header>
 
         <!-- Navegação por Abas -->
-        <div class="bg-gray-950/50 px-6">
-            <div class="max-w-7xl mx-auto flex gap-4 overflow-x-auto border-b border-gray-800">
-                <button onclick="switchTab('depoimentos')" id="tabBtn-depoimentos" class="py-4 px-4 font-bold text-sm border-b-2 -mb-[1px] border-amber-400 text-amber-400 transition whitespace-nowrap cursor-pointer">Depoimentos</button>
-                <button onclick="switchTab('carrossel')" id="tabBtn-carrossel" class="py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer">Gestão de Carrossel</button>
-                <button onclick="switchTab('planilhas')" id="tabBtn-planilhas" class="py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer">Planilhas de Treino</button>
-                <button onclick="switchTab('conteudo')" id="tabBtn-conteudo" class="py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer">Conteúdo do Site (Quem Sou Eu)</button>
+        <div class="bg-black/70 px-6">
+            <div class="max-w-7xl mx-auto flex gap-4 overflow-x-auto border-b border-[#182433]">
+                <button type="button" onclick="switchTab('depoimentos')" id="tabBtn-depoimentos" class="py-4 px-4 font-bold text-sm border-b-2 -mb-[1px] border-[#98cc19] text-lime-severo transition whitespace-nowrap cursor-pointer">Depoimentos</button>
+                <button type="button" onclick="switchTab('carrossel')" id="tabBtn-carrossel" class="py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer">Gestão de Carrossel</button>
+                <button type="button" onclick="switchTab('planilhas')" id="tabBtn-planilhas" class="py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer">Planilhas de Treino</button>
+                <button type="button" onclick="switchTab('conteudo')" id="tabBtn-conteudo" class="py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer">Conteúdo do Site</button>
             </div>
         </div>
 
@@ -134,79 +83,79 @@
             <!-- ABA 1: DEPOIMENTOS -->
             <section id="section-depoimentos" class="space-y-8">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    <div class="bg-gray-950 border border-gray-800 p-6 rounded-2xl">
+                    <div class="bg-navy-severo/40 border border-[#182433] p-6 rounded-2xl">
                         <span class="text-xs uppercase text-gray-400 font-semibold">Pendentes de Validação</span>
-                        <h2 class="text-3xl font-extrabold text-amber-400 mt-2" id="pendingCount">0</h2>
+                        <h2 class="text-3xl font-extrabold text-lime-severo mt-2" id="pendingCount">0</h2>
                     </div>
-                    <div class="bg-gray-950 border border-gray-800 p-6 rounded-2xl">
+                    <div class="bg-navy-severo/40 border border-[#182433] p-6 rounded-2xl">
                         <span class="text-xs uppercase text-gray-400 font-semibold">Postados no Site</span>
-                        <h2 class="text-3xl font-extrabold text-emerald-400 mt-2" id="approvedCount">0</h2>
+                        <h2 class="text-3xl font-extrabold text-lime-severo mt-2" id="approvedCount">0</h2>
                     </div>
-                    <div class="bg-gray-950 border border-gray-800 p-6 rounded-2xl">
+                    <div class="bg-navy-severo/40 border border-[#182433] p-6 rounded-2xl">
                         <span class="text-xs uppercase text-gray-400 font-semibold">Total Registados</span>
-                        <h2 class="text-3xl font-extrabold text-blue-400 mt-2" id="totalCount">0</h2>
+                        <h2 class="text-3xl font-extrabold text-white mt-2" id="totalCount">0</h2>
                     </div>
                 </div>
 
-                <div class="bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8">
-                    <h3 class="text-xl font-bold text-white mb-2">Relatos Pendentes</h3>
-                    <p class="text-sm text-gray-400 mb-6">Aprove ou exclua os relatos enviados pelos alunos no site.</p>
+                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8">
+                    <h3 class="text-xl font-bold text-white mb-2">Relatos Pendentes (Locais)</h3>
+                    <p class="text-sm text-gray-400 mb-6">Aprove ou exclua os relatos enviados localmente no navegador.</p>
                     <div id="pendingList" class="space-y-4"></div>
                 </div>
 
-                <div class="bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8">
+                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8">
                     <h3 class="text-xl font-bold text-white mb-2">Relatos Postados no Site</h3>
-                    <p class="text-sm text-gray-400 mb-6">Depoimentos visíveis publicamente na landing page.</p>
+                    <p class="text-sm text-gray-400 mb-6">Depoimentos aprovados para exibição na landing page.</p>
                     <div id="approvedList" class="space-y-4"></div>
                 </div>
             </section>
 
             <!-- ABA 2: GESTÃO DE CARROSSEL -->
             <section id="section-carrossel" class="hidden space-y-8">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-gray-950 border border-gray-800 p-6 sm:p-8 rounded-3xl">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-navy-severo/30 border border-[#182433] p-6 sm:p-8 rounded-3xl">
                     <div>
                         <h3 class="text-xl font-bold text-white mb-1">Conjuntos de Carrosséis do Site</h3>
-                        <p class="text-sm text-gray-400">Gerencie os blocos de carrosséis. As alterações são guardadas automaticamente no Firebase.</p>
+                        <p class="text-sm text-gray-400">Gerencie os blocos de carrosséis (salvo localmente neste navegador).</p>
                     </div>
-                    <button type="button" onclick="addNewCarouselGroup()" class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-5 py-3 rounded-xl text-sm transition shadow-lg cursor-pointer whitespace-nowrap">+ Novo Conjunto de Carrossel</button>
+                    <button type="button" onclick="addNewCarouselGroup()" class="bg-lime-severo text-black font-extrabold px-5 py-3 rounded-xl text-sm transition shadow-lg cursor-pointer whitespace-nowrap">+ Novo Conjunto de Carrossel</button>
                 </div>
                 <div id="carouselGroupsContainer" class="space-y-6"></div>
             </section>
 
             <!-- ABA 3: PLANILHAS DE TREINO -->
             <section id="section-planilhas" class="hidden space-y-8">
-                <div class="bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8">
+                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8">
                     <h3 class="text-xl font-bold text-white mb-2">Adicionar Nova Planilha de Treino</h3>
-                    <p class="text-sm text-gray-400 mb-6">Registe uma nova planilha pronta para disponibilizar aos alunos.</p>
-                    
+                    <p class="text-sm text-gray-400 mb-6">Cadastre uma planilha pronta para teste local.</p>
+
                     <form onsubmit="addNewSpreadsheet(event)" class="space-y-6">
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <div>
-                                <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Nome da Planilha</label>
-                                <input type="text" id="newSpreadsheetName" placeholder="Ex: Guia de Hipertrofia" required class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                                <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Nome da Planilha</label>
+                                <input type="text" id="newSpreadsheetName" placeholder="Ex: Protocolo Hipertrofia Severo" required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Valor (Ex: R$ 29,90)</label>
-                                <input type="text" id="newSpreadsheetValue" placeholder="R$ 29,90" required class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                                <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Valor (Ex: R$ 70,00)</label>
+                                <input type="text" id="newSpreadsheetValue" placeholder="R$ 70,00" required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Ficheiro PDF</label>
-                                <input type="file" id="newSpreadsheetFile" accept=".pdf" required class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500 file:mr-4 file:py-1 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-500 file:text-gray-950 hover:file:bg-amber-600 cursor-pointer">
+                                <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Arquivo PDF</label>
+                                <input type="file" id="newSpreadsheetFile" accept=".pdf" required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none file:mr-4 file:py-1 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#98cc19] file:text-black cursor-pointer">
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Descrição</label>
-                            <textarea id="newSpreadsheetDesc" rows="3" placeholder="Descreva brevemente o conteúdo da planilha..." required class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500"></textarea>
+                            <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Descrição</label>
+                            <textarea id="newSpreadsheetDesc" rows="3" placeholder="Descreva brevemente o conteúdo da planilha..." required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo"></textarea>
                         </div>
                         <div>
-                            <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-8 py-3.5 rounded-xl transition shadow-xl text-sm cursor-pointer">+ Guardar e Adicionar Planilha</button>
+                            <button type="submit" class="bg-lime-severo text-black font-extrabold px-8 py-3.5 rounded-xl transition shadow-xl text-sm cursor-pointer">+ Guardar e Adicionar Planilha</button>
                         </div>
                     </form>
                 </div>
 
-                <div class="bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8">
+                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8">
                     <h3 class="text-xl font-bold text-white mb-2">Planilhas Atuais Registadas</h3>
-                    <p class="text-sm text-gray-400 mb-6">Lista de planilhas disponíveis no sistema.</p>
+                    <p class="text-sm text-gray-400 mb-6">Lista de planilhas disponíveis no armazenamento local.</p>
                     <div id="spreadsheetsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
                 </div>
             </section>
@@ -214,260 +163,203 @@
             <!-- ABA 4: CONTEÚDO DO SITE -->
             <section id="section-conteudo" class="hidden space-y-8">
                 <!-- Chave Pix para Compras de Planilhas -->
-                <div class="bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
                     <div>
                         <h3 class="text-xl font-bold text-white mb-1">Chave Pix para Venda de Planilhas</h3>
-                        <p class="text-sm text-gray-400">Defina a chave Pix que aparecerá no QR Code e nas mensagens de confirmação dos alunos.</p>
+                        <p class="text-sm text-gray-400">Defina a chave Pix que aparecerá no QR Code e nas mensagens de confirmação.</p>
                     </div>
                     <div class="space-y-4">
                         <div>
-                            <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Chave Pix Atual / Nova Chave</label>
-                            <input type="text" id="contentPixKey" placeholder="Ex: 83430164087" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                            <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Chave Pix Atual / Nova Chave</label>
+                            <input type="text" id="contentPixKey" placeholder="Ex: 83430164087" class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo">
                         </div>
                         <div>
-                            <button type="button" onclick="savePixKey()" class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-8 py-3 rounded-xl transition shadow-lg text-sm cursor-pointer">Salvar Nova Chave Pix</button>
+                            <button type="button" onclick="savePixKey()" class="bg-lime-severo text-black font-extrabold px-8 py-3 rounded-xl transition shadow-lg text-sm cursor-pointer">Salvar Nova Chave Pix</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Textos da Bio -->
-                <div class="bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8 space-y-6">
+                <!-- Textos da Bio e Regra 24h -->
+                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
                     <div>
-                        <h3 class="text-xl font-bold text-white mb-1">Textos da Secção "Quem Sou Eu"</h3>
+                        <h3 class="text-xl font-bold text-white mb-1">Textos da Seção "Quem Sou" e Compromisso</h3>
                         <p class="text-sm text-gray-400">As alterações são guardadas automaticamente ao sair de cada campo.</p>
                     </div>
                     <div class="space-y-6">
                         <div>
-                            <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Parágrafo 1</label>
-                            <textarea id="contentP1" rows="3" onblur="autoSaveContent()" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500"></textarea>
+                            <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Parágrafo 1</label>
+                            <textarea id="contentP1" rows="3" onblur="autoSaveContent()" class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo"></textarea>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Parágrafo 2</label>
-                            <textarea id="contentP2" rows="3" onblur="autoSaveContent()" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500"></textarea>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Anos no Fisiculturismo</label>
-                                <input type="text" id="contentFisiculturismo" onblur="autoSaveContent()" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Evolução de Peso</label>
-                                <input type="text" id="contentPeso" onblur="autoSaveContent()" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500">
-                            </div>
+                            <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Parágrafo 2</label>
+                            <textarea id="contentP2" rows="3" onblur="autoSaveContent()" class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo"></textarea>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Filosofia de Treino (Citação)</label>
-                            <textarea id="contentCitacao" rows="3" onblur="autoSaveContent()" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500"></textarea>
+                            <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Filosofia / Destaque</label>
+                            <textarea id="contentCitacao" rows="2" onblur="autoSaveContent()" class="w-full bg-black border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo"></textarea>
+                        </div>
+                        <div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-4 text-xs text-gray-200">
+                            <strong class="text-red-500">Aviso Importante (Política 24h):</strong> Cancelamentos ou remarcações devem ser solicitados com no mínimo <strong class="text-red-500">24h de antecedência</strong>. Fora desse prazo, a aula é considerada realizada e cobrada normalmente.
                         </div>
                     </div>
                 </div>
 
-                <!-- Formas de Treino / Modalidades (Dinâmico com botões Salvar e Novo Método) -->
-                <div class="bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8 space-y-6">
+                <!-- Formas de Treino / Modalidades -->
+                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div>
-                            <h3 class="text-xl font-bold text-white mb-1">Formas de Treino (Modalidades)</h3>
+                            <h3 class="text-xl font-bold text-white mb-1">Modalidades e Planos (Severo)</h3>
                             <p class="text-sm text-gray-400">Edite os métodos de treino, adicione novos ou remova conforme necessário.</p>
                         </div>
-                        <button type="button" onclick="addNewModalidadeCard()" class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-5 py-2.5 rounded-xl text-sm transition shadow-lg cursor-pointer whitespace-nowrap">+ Novo Método</button>
+                        <button type="button" onclick="addNewModalidadeCard()" class="bg-lime-severo text-black font-extrabold px-5 py-2.5 rounded-xl text-sm transition shadow-lg cursor-pointer whitespace-nowrap">+ Novo Método</button>
                     </div>
-                    
-                    <div id="modalidadesContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                        <!-- Carregado via JavaScript -->
-                    </div>
+
+                    <div id="modalidadesContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-8"></div>
                 </div>
 
-                <!-- Ordem das Secções -->
-                <div class="bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8 space-y-6">
+                <!-- Ordem das Seções -->
+                <div class="bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6">
                     <div>
-                        <h3 class="text-xl font-bold text-white mb-1">Ordem de Exibição das Secções no Site</h3>
-                        <p class="text-sm text-gray-400">Ajuste a posição em que cada secção aparece na página principal.</p>
+                        <h3 class="text-xl font-bold text-white mb-1">Ordem de Exibição das Seções no Site</h3>
+                        <p class="text-sm text-gray-400">Ajuste a posição em que cada seção aparece na página principal.</p>
                     </div>
                     <div id="sectionsOrderContainer" class="space-y-3"></div>
                 </div>
             </section>
         </main>
 
-        <footer class="bg-gray-950 border-t border-gray-800 py-6 text-center text-xs text-gray-500">
-            <p>&copy; 2026 Team Vasconcelos - Painel Administrativo</p>
+        <!-- Footer -->
+        <footer class="bg-black border-t border-[#182433] py-6 text-center text-xs text-gray-400 space-y-1.5">
+            <p>&copy; 2026 Severo Personal Trainer - Painel Administrativo</p>
+            <p class="text-gray-500">Powered by <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" class="text-gray-300 hover:text-[#98cc19] transition">CS Code Solutions</a></p>
         </footer>
     </div>
 
     <!-- MODAL DE RECORTE DE IMAGEM (CROPPER.JS) -->
     <div id="cropModal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
-        <div class="bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8 max-w-xl w-full relative shadow-2xl space-y-4">
+        <div class="bg-black border border-[#182433] rounded-3xl p-6 sm:p-8 max-w-xl w-full relative shadow-2xl space-y-4">
             <div class="flex justify-between items-center">
                 <h3 class="text-xl font-bold text-white">Recortar Imagem (Formato 4:5)</h3>
-                <button onclick="closeCropModal()" class="text-gray-400 hover:text-white text-2xl font-bold cursor-pointer">&times;</button>
+                <button type="button" onclick="closeCropModal()" class="text-gray-400 hover:text-white text-2xl font-bold cursor-pointer">&times;</button>
             </div>
             <p class="text-xs text-gray-400">Ajuste a área de recorte para garantir o encaixe perfeito no carrossel do site.</p>
-            <div class="max-h-[50vh] overflow-hidden bg-black rounded-2xl flex items-center justify-center border border-gray-800">
+            <div class="max-h-[50vh] overflow-hidden bg-black rounded-2xl flex items-center justify-center border border-[#182433]">
                 <img id="cropImageTarget" src="" class="max-w-full block">
             </div>
             <div class="flex justify-end gap-3 pt-2">
-                <button type="button" onclick="closeCropModal()" class="bg-gray-800 hover:bg-gray-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition cursor-pointer">Cancelar</button>
-                <button type="button" onclick="confirmCrop()" class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-8 py-2.5 rounded-xl text-sm transition shadow-lg cursor-pointer">Recortar e Salvar</button>
+                <button type="button" onclick="closeCropModal()" class="bg-navy-severo hover:bg-[#223247] text-white font-bold px-6 py-2.5 rounded-xl text-sm transition cursor-pointer">Cancelar</button>
+                <button type="button" onclick="confirmCrop()" class="bg-lime-severo text-black font-extrabold px-8 py-2.5 rounded-xl text-sm transition shadow-lg cursor-pointer">Recortar e Salvar</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAIS DE SUPORTE -->
-    <div id="editSpreadsheetModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-gray-900 border border-gray-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full relative shadow-2xl">
-            <button onclick="closeEditSpreadsheetModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl font-bold cursor-pointer">&times;</button>
+    <!-- MODAL EDITAR PLANILHA -->
+    <div id="editSpreadsheetModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-black border border-[#182433] rounded-3xl p-6 sm:p-8 max-w-lg w-full relative shadow-2xl">
+            <button type="button" onclick="closeEditSpreadsheetModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl font-bold cursor-pointer">&times;</button>
             <h3 class="text-2xl font-bold mb-2 text-white">Editar Planilha de Treino</h3>
             <form onsubmit="saveEditedSpreadsheet(event)" class="space-y-4 mt-4">
                 <input type="hidden" id="editSpreadsheetId">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Nome da Planilha</label>
-                        <input type="text" id="editSpreadsheetName" required class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                        <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Nome da Planilha</label>
+                        <input type="text" id="editSpreadsheetName" required class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Valor</label>
-                        <input type="text" id="editSpreadsheetValue" required class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                        <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Valor</label>
+                        <input type="text" id="editSpreadsheetValue" required class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Substituir PDF (Opcional)</label>
-                    <input type="file" id="editSpreadsheetFile" accept=".pdf" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2 text-white text-sm">
+                    <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Substituir PDF (Opcional)</label>
+                    <input type="file" id="editSpreadsheetFile" accept=".pdf" class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-2 text-white text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Descrição</label>
-                    <textarea id="editSpreadsheetDesc" rows="3" required class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500"></textarea>
+                    <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Descrição</label>
+                    <textarea id="editSpreadsheetDesc" rows="3" required class="w-full bg-navy-severo/50 border border-[#182433] rounded-xl px-4 py-3 text-white text-sm focus:outline-none border-lime-severo"></textarea>
                 </div>
-                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold py-3.5 rounded-xl transition shadow-xl text-base mt-2 cursor-pointer">Atualizar Planilha</button>
+                <button type="submit" class="w-full bg-lime-severo text-black font-extrabold py-3.5 rounded-xl transition shadow-xl text-base mt-2 cursor-pointer">Atualizar Planilha</button>
             </form>
         </div>
     </div>
 
-    <div id="autoSaveToast" class="hidden fixed bottom-6 right-6 bg-emerald-500 text-gray-950 font-bold px-4 py-2 rounded-xl shadow-2xl z-50 text-xs transition-all duration-300">
-        Alterações salvas com sucesso ✓
+    <div id="autoSaveToast" class="hidden fixed bottom-6 right-6 bg-[#98cc19] text-black font-extrabold px-4 py-2 rounded-xl shadow-2xl z-50 text-xs transition-all duration-300">
+        Alterações salvas localmente ✓
     </div>
 
     <!-- Cropper.js Script -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 
-    <!-- SCRIPT FIREBASE, AUTENTICAÇÃO GOOGLE E LÓGICA DO PAINEL -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, doc, setDoc, getDoc, collection, getDocs, deleteDoc, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyDsoyXz4x2BGXHmm-iPb56fn6K07AXOgSY",
-            authDomain: "diegopersonal-9be2f.firebaseapp.com",
-            projectId: "diegopersonal-9be2f",
-            storageBucket: "diegopersonal-9be2f.firebasestorage.app",
-            messagingSenderId: "263464241505",
-            appId: "1:263464241505:web:a8eabb265936626f905d20"
+    <!-- LÓGICA LOCAL DO PAINEL (SEM CONEXÃO EXTERNA) -->
+    <script>
+        const STORAGE_KEYS = {
+            pixKey: "severo_local_pix_key",
+            bio: "severo_local_bio",
+            modalidades: "severo_local_modalidades",
+            carousel: "severo_local_carousel",
+            spreadsheets: "severo_local_spreadsheets",
+            sectionsOrder: "severo_local_sections_order",
+            pendingTestimonials: "severo_local_pending_testimonials",
+            approvedTestimonials: "severo_local_approved_testimonials"
         };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const auth = getAuth(app);
-        const provider = new GoogleAuthProvider();
 
         const defaultSections = [
-            { id: 'historia', name: 'Quem Sou Eu (Minha História)' },
-            { id: 'metodo', name: 'O Método (Carrosséis)' },
-            { id: 'modalidades', name: 'Modalidades (Presencial / Online)' },
+            { id: 'historia', name: 'Quem Sou' },
+            { id: 'metodo', name: 'O Método (Desativado Temporariamente)' },
+            { id: 'modalidades', name: 'Modalidades e Planos' },
             { id: 'planilhas', name: 'Planilhas de Treino' },
-            { id: 'relatos', name: 'Relatos e Resultados' },
-            { id: 'duvidas', name: 'Tirar Dúvidas / FAQ' }
+            { id: 'relatos', name: 'Relatos' },
+            { id: 'duvidas', name: 'Dúvidas e Contato' }
         ];
 
-        // Efeito de movimento do rato/toque para o LED da caixa de login
-        const loginCard = document.getElementById('loginCard');
-        if (loginCard) {
-            loginCard.addEventListener('mousemove', (e) => {
-                const rect = loginCard.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                loginCard.style.setProperty('--mouse-x', `${x}px`);
-                loginCard.style.setProperty('--mouse-y', `${y}px`);
-            });
-            loginCard.addEventListener('touchmove', (e) => {
-                const rect = loginCard.getBoundingClientRect();
-                const touch = e.touches[0];
-                const x = touch.clientX - rect.left;
-                const y = touch.clientY - rect.top;
-                loginCard.style.setProperty('--mouse-x', `${x}px`);
-                loginCard.style.setProperty('--mouse-y', `${y}px`);
-            }, { passive: true });
-        }
-
-        // Função de Login Google
-        window.loginGoogle = async function() {
-            try {
-                const result = await signInWithPopup(auth, provider);
-                const user = result.user;
-                const autorizado = await verificarPermissaoAdmin(user.email);
-                if (!autorizado) {
-                    await signOut(auth);
-                    alert("Acesso negado: Este e-mail não tem permissão para aceder ao painel administrativo.");
-                }
-            } catch (error) {
-                alert("Erro ao autenticar com o Google: " + error.message);
-            }
+        const defaultBio = {
+            p1: "Treinos estruturados com foco em disciplina, execução correta, estética, força e evolução constante — tanto na consultoria online quanto no atendimento presencial.",
+            p2: "Cada plano é montado de acordo com a sua rotina, objetivos, nível atual e disponibilidade, com ajustes contínuos e suporte direto para manter a constância.",
+            citacao: "Treine com propósito. Resultados de verdade com disciplina, foco e acompanhamento contínuo."
         };
 
-        window.logout = async function() {
-            try {
-                await signOut(auth);
-            } catch (error) {
-                console.error("Erro ao sair:", error);
+        const defaultModalidades = [
+            {
+                title: "Consultoria Online (+1 Mês de Brinde)",
+                desc: "Planos: Bimestral R$ 350,00 | Trimestral (Mais Escolhido) R$ 450,00 | Semestral R$ 750,00. Cadastro no app, anamnese completa, ajustes contínuos e feedbacks semanais.",
+                items: [
+                    "Treino 100% personalizado para o seu objetivo",
+                    "Acompanha +1 mês de brinde",
+                    "Segurança e sigilo, flexibilidade de horários e suporte direto"
+                ],
+                btn: "Consultar Planos - Consultoria Online"
+            },
+            {
+                title: "Consultoria Presencial",
+                desc: "Aula Programada R$ 70,00 (agendamento prévio + pagamento antecipado) | Aula Avulsa R$ 100,00 (pagamento no dia). Desconto exclusivo para planos semanal, quinzenal ou mensal.",
+                items: [
+                    "Vagas limitadas • Atrasos sujeitos a multa e/ou juros",
+                    "Cancelamento ou remarcação com no mínimo 24h de antecedência",
+                    "Fora do prazo de 24h, a aula é considerada realizada e cobrada normalmente"
+                ],
+                btn: "Garantir Horário - Presencial"
             }
-        };
+        ];
 
-        // Verificação de permissões no Firestore (siteConfig/admins)
-        async function verificarPermissaoAdmin(email) {
-            try {
-                const docRef = doc(db, "siteConfig", "admins");
-                const docSnap = await getDoc(docRef);
-                if (docSnap.exists()) {
-                    const emails = docSnap.data().emails || [];
-                    return emails.includes(email);
-                } else {
-                    await setDoc(docRef, { emails: [email] });
-                    return true;
-                }
-            } catch (err) {
-                console.error("Erro ao verificar permissões:", err);
-                return false;
-            }
-        }
-
-        // Monitor de Sessão em tempo real
-        onAuthStateChanged(auth, async (user) => {
-            const loginContainer = document.getElementById('loginContainer');
-            const adminContent = document.getElementById('adminContent');
-
-            if (user) {
-                const autorizado = await verificarPermissaoAdmin(user.email);
-                if (autorizado) {
-                    if (loginContainer) loginContainer.classList.add('hidden');
-                    if (adminContent) adminContent.classList.remove('hidden');
-                    initAdminData();
-                } else {
-                    await signOut(auth);
-                    if (loginContainer) loginContainer.classList.remove('hidden');
-                    if (adminContent) adminContent.classList.add('hidden');
-                }
-            } else {
-                if (loginContainer) loginContainer.classList.remove('hidden');
-                if (adminContent) adminContent.classList.add('hidden');
-            }
+        document.addEventListener("DOMContentLoaded", function() {
+            initLocalData();
         });
 
-        async function initAdminData() {
-            await loadPixKeyContent();
-            await loadBioContent();
-            await loadModalidadesContent();
-            await loadCarouselContent();
-            await loadFirebaseTestimonials();
-            await loadSpreadsheets();
-            await loadSectionsOrder();
+        function initLocalData() {
+            loadPixKeyContent();
+            loadBioContent();
+            loadModalidadesContent();
+            loadCarouselContent();
+            loadLocalTestimonialsAdmin();
+            loadSpreadsheets();
+            loadSectionsOrder();
+        }
+
+        window.resetLocalData = function() {
+            if (!confirm("Deseja resetar os dados locais de teste do painel Severo?")) return;
+            Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+            initLocalData();
+            showToast();
         }
 
         window.switchTab = function(tabName) {
@@ -476,7 +368,7 @@
                 document.getElementById(`tabBtn-${t}`).className = "py-4 px-4 font-semibold text-sm border-b-2 -mb-[1px] border-transparent text-gray-400 hover:text-white transition whitespace-nowrap cursor-pointer";
             });
             document.getElementById(`section-${tabName}`).classList.remove('hidden');
-            document.getElementById(`tabBtn-${tabName}`).className = "py-4 px-4 font-bold text-sm border-b-2 -mb-[1px] border-amber-400 text-amber-400 transition whitespace-nowrap cursor-pointer";
+            document.getElementById(`tabBtn-${tabName}`).className = "py-4 px-4 font-bold text-sm border-b-2 -mb-[1px] border-[#98cc19] text-lime-severo transition whitespace-nowrap cursor-pointer";
         }
 
         function showToast() {
@@ -484,208 +376,178 @@
             toast.classList.remove('hidden');
             setTimeout(() => {
                 toast.classList.add('hidden');
-            }, 2500);
+            }, 2200);
         }
 
-        // Gestão da Chave Pix
-        async function loadPixKeyContent() {
-            try {
-                const docSnap = await getDoc(doc(db, "siteConfig", "pixKey"));
-                const input = document.getElementById('contentPixKey');
-                if (docSnap.exists() && docSnap.data().key) {
-                    input.value = docSnap.data().key;
-                } else {
-                    input.value = "83430164087";
-                }
-            } catch (err) {
-                console.error("Erro ao carregar chave Pix:", err);
-                document.getElementById('contentPixKey').value = "83430164087";
-            }
+        // Chave Pix
+        function loadPixKeyContent() {
+            const savedKey = localStorage.getItem(STORAGE_KEYS.pixKey);
+            document.getElementById('contentPixKey').value = savedKey || "83430164087";
         }
 
-        window.savePixKey = async function() {
+        window.savePixKey = function() {
             const key = document.getElementById('contentPixKey').value.trim();
             if (!key) {
                 alert("Por favor, digite uma chave Pix válida.");
                 return;
             }
-            try {
-                await setDoc(doc(db, "siteConfig", "pixKey"), { key });
-                showToast();
-                alert("Chave Pix salva com sucesso!");
-            } catch (err) {
-                alert("Erro ao salvar chave Pix: " + err.message);
-            }
+            localStorage.setItem(STORAGE_KEYS.pixKey, key);
+            showToast();
         }
 
-        // Depoimentos Dinâmicos com Firebase
-        async function loadFirebaseTestimonials() {
-            try {
-                const querySnapshot = await getDocs(collection(db, "testimonials"));
-                const pendingList = document.getElementById('pendingList');
-                const approvedList = document.getElementById('approvedList');
-                pendingList.innerHTML = '';
-                approvedList.innerHTML = '';
+        // Depoimentos Locais
+        function loadLocalTestimonialsAdmin() {
+            const pending = JSON.parse(localStorage.getItem(STORAGE_KEYS.pendingTestimonials) || "[]");
+            const approved = JSON.parse(localStorage.getItem(STORAGE_KEYS.approvedTestimonials) || "[]");
 
-                if (querySnapshot.empty) return;
+            const pendingList = document.getElementById('pendingList');
+            const approvedList = document.getElementById('approvedList');
+            pendingList.innerHTML = '';
+            approvedList.innerHTML = '';
 
-                querySnapshot.forEach((docSnap) => {
-                    const t = docSnap.data();
-                    const id = docSnap.id;
-                    const isPending = (t.status === 'pendente' || !t.status);
-
-                    const cardHTML = `
-                        <div class="bg-gray-900 border ${isPending ? 'border-amber-500/30' : 'border-emerald-500/20'} p-5 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 testimonial-card" data-id="${id}">
+            if (!pending.length) {
+                pendingList.innerHTML = '<p class="text-xs text-gray-400 italic">Nenhum relato pendente no momento.</p>';
+            } else {
+                pending.forEach((t, idx) => {
+                    pendingList.insertAdjacentHTML('beforeend', `
+                        <div class="bg-black/80 border border-[#98cc19]/30 p-5 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                             <div class="space-y-1">
-                                <div class="flex items-center gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
                                     <span class="font-bold text-white text-base">${t.name}</span>
-                                    <span class="bg-amber-400/10 text-amber-400 text-xs px-2.5 py-0.5 rounded-full border border-amber-400/20">${t.service}</span>
-                                    <span class="${isPending ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'} text-xs px-2.5 py-0.5 rounded-full status-badge">${isPending ? 'Pendente' : 'Publicado'}</span>
+                                    <span class="bg-[#98cc19]/10 text-lime-severo text-xs px-2.5 py-0.5 rounded-full border border-[#98cc19]/30">${t.service}</span>
+                                    <span class="bg-[#98cc19]/20 text-lime-severo text-xs px-2.5 py-0.5 rounded-full">Pendente</span>
                                 </div>
                                 <p class="text-gray-300 text-sm italic">"${t.message}"</p>
-                                <span class="text-xs text-gray-500">Enviado em: ${t.date || 'Recente'}</span>
+                                <span class="text-xs text-gray-500">Data: ${t.date || 'Hoje'}</span>
                             </div>
-                            <div class="flex items-center gap-2 w-full md:w-auto justify-end flex-wrap">
-                                ${isPending ? `<button onclick="approveFirebaseTestimonial('${id}', this)" class="bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-gray-950 font-bold px-3 py-2 rounded-xl text-xs transition border border-emerald-500/30 cursor-pointer">Aprovar</button>` : ''}
-                                <button onclick="deleteFirebaseTestimonial('${id}', this)" class="bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-gray-950 font-bold px-3 py-2 rounded-xl text-xs transition border border-rose-500/30 cursor-pointer">Excluir</button>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="approveLocalTestimonial(${idx})" class="bg-[#98cc19] text-black font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer">Aprovar</button>
+                                <button type="button" onclick="deleteLocalTestimonial('pending', ${idx})" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white font-bold px-3 py-2 rounded-xl text-xs transition border border-red-500/30 cursor-pointer">Excluir</button>
                             </div>
                         </div>
-                    `;
-                    if (isPending) {
-                        pendingList.insertAdjacentHTML('beforeend', cardHTML);
-                    } else {
-                        approvedList.insertAdjacentHTML('beforeend', cardHTML);
-                    }
+                    `);
                 });
-                updateCounters();
-            } catch (err) {
-                console.error("Erro ao carregar depoimentos:", err);
             }
-        }
 
-        window.approveFirebaseTestimonial = async function(id, btn) {
-            try {
-                await setDoc(doc(db, "testimonials", id), { status: 'aprovado' }, { merge: true });
-                showToast();
-                await loadFirebaseTestimonials();
-            } catch (err) {
-                alert('Erro ao aprovar: ' + err.message);
+            if (!approved.length) {
+                approvedList.innerHTML = '<p class="text-xs text-gray-400 italic">Nenhum relato adicional aprovado localmente ainda.</p>';
+            } else {
+                approved.forEach((t, idx) => {
+                    approvedList.insertAdjacentHTML('beforeend', `
+                        <div class="bg-black/80 border border-[#182433] p-5 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-bold text-white text-base">${t.name}</span>
+                                    <span class="bg-[#98cc19]/10 text-lime-severo text-xs px-2.5 py-0.5 rounded-full border border-[#98cc19]/30">${t.service}</span>
+                                    <span class="bg-[#98cc19]/20 text-lime-severo text-xs px-2.5 py-0.5 rounded-full">Aprovado</span>
+                                </div>
+                                <p class="text-gray-300 text-sm italic">"${t.message}"</p>
+                            </div>
+                            <button type="button" onclick="deleteLocalTestimonial('approved', ${idx})" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white font-bold px-3 py-2 rounded-xl text-xs transition border border-red-500/30 cursor-pointer">Excluir</button>
+                        </div>
+                    `);
+                });
             }
+
+            document.getElementById('pendingCount').textContent = pending.length;
+            document.getElementById('approvedCount').textContent = approved.length;
+            document.getElementById('totalCount').textContent = pending.length + approved.length;
         }
 
-        window.deleteFirebaseTestimonial = async function(id, btn) {
-            if (confirm('Tem certeza que deseja excluir este depoimento?')) {
-                try {
-                    await deleteDoc(doc(db, "testimonials", id));
-                    showToast();
-                    await loadFirebaseTestimonials();
-                } catch (err) {
-                    alert('Erro ao excluir: ' + err.message);
-                }
-            }
+        window.approveLocalTestimonial = function(idx) {
+            const pending = JSON.parse(localStorage.getItem(STORAGE_KEYS.pendingTestimonials) || "[]");
+            const approved = JSON.parse(localStorage.getItem(STORAGE_KEYS.approvedTestimonials) || "[]");
+            const item = pending[idx];
+            if (!item) return;
+            pending.splice(idx, 1);
+            approved.push({ ...item, status: 'aprovado' });
+            localStorage.setItem(STORAGE_KEYS.pendingTestimonials, JSON.stringify(pending));
+            localStorage.setItem(STORAGE_KEYS.approvedTestimonials, JSON.stringify(approved));
+            loadLocalTestimonialsAdmin();
+            showToast();
         }
 
-        function updateCounters() {
-            const pending = document.querySelectorAll('#pendingList .testimonial-card').length;
-            const approved = document.querySelectorAll('#approvedList .testimonial-card').length;
-            document.getElementById('pendingCount').textContent = pending;
-            document.getElementById('approvedCount').textContent = approved;
-            document.getElementById('totalCount').textContent = pending + approved;
+        window.deleteLocalTestimonial = function(type, idx) {
+            if (!confirm("Deseja excluir este relato?")) return;
+            const key = type === 'pending' ? STORAGE_KEYS.pendingTestimonials : STORAGE_KEYS.approvedTestimonials;
+            const list = JSON.parse(localStorage.getItem(key) || "[]");
+            list.splice(idx, 1);
+            localStorage.setItem(key, JSON.stringify(list));
+            loadLocalTestimonialsAdmin();
+            showToast();
         }
 
-        // Planilhas de Treino
-        async function loadSpreadsheets() {
+        // Planilhas Locais
+        function loadSpreadsheets() {
             const container = document.getElementById('spreadsheetsListContainer');
-            container.innerHTML = '<p class="text-xs text-gray-500 italic col-span-full">A carregar planilhas...</p>';
-            try {
-                const querySnapshot = await getDocs(collection(db, "spreadsheets"));
-                container.innerHTML = '';
-                if (querySnapshot.empty) {
-                    container.innerHTML = '<p class="text-xs text-gray-500 italic col-span-full">Nenhuma planilha registada atualmente.</p>';
-                    return;
-                }
-                querySnapshot.forEach((docSnap) => {
-                    const s = docSnap.data();
-                    const id = docSnap.id;
-                    const price = s.price || "R$ 29,90";
-                    const cardHTML = `
-                        <div class="bg-gray-900 border border-gray-800 p-5 rounded-2xl flex flex-col justify-between space-y-4 spreadsheet-card" data-id="${id}">
-                            <div class="space-y-2">
-                                <div class="flex justify-between items-start gap-2">
-                                    <h4 class="font-bold text-white text-base spreadsheet-name">${s.name}</h4>
-                                    <span class="bg-amber-400/10 text-amber-400 text-[10px] font-bold px-2.5 py-1 rounded-lg border border-amber-400/20">${price}</span>
-                                </div>
-                                <p class="text-gray-300 text-xs spreadsheet-desc leading-relaxed">${s.description}</p>
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.spreadsheets) || "[]");
+            container.innerHTML = '';
+
+            if (!list.length) {
+                container.innerHTML = '<p class="text-xs text-gray-400 italic col-span-full">Nenhuma planilha registada localmente.</p>';
+                return;
+            }
+
+            list.forEach((s, idx) => {
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="bg-black/80 border border-[#182433] p-5 rounded-2xl flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="font-bold text-white text-base">${s.name}</h4>
+                                <span class="bg-[#98cc19]/10 text-lime-severo text-[11px] font-bold px-2.5 py-1 rounded-lg border border-[#98cc19]/30">${s.price}</span>
                             </div>
-                            <div class="flex items-center justify-between pt-3 border-t border-gray-800">
-                                <a href="${s.fileUrl}" target="_blank" class="text-xs text-amber-400 hover:underline font-semibold flex items-center gap-1">Ver PDF 📄</a>
-                                <div class="flex gap-2">
-                                    <button type="button" onclick="openEditSpreadsheetModal('${id}', '${encodeURIComponent(s.name)}', '${encodeURIComponent(s.description)}', '${encodeURIComponent(s.fileUrl)}', '${encodeURIComponent(price)}')" class="bg-blue-500/20 hover:bg-blue-500 text-blue-300 hover:text-gray-950 font-bold px-3 py-1.5 rounded-xl text-xs transition border border-blue-500/30 cursor-pointer">Editar</button>
-                                    <button type="button" onclick="deleteSpreadsheet('${id}', this)" class="bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-gray-950 font-bold px-3 py-1.5 rounded-xl text-xs transition border border-rose-500/30 cursor-pointer">Excluir</button>
-                                </div>
+                            <p class="text-gray-300 text-xs leading-relaxed">${s.description}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-[#182433]">
+                            ${s.fileUrl ? `<a href="${s.fileUrl}" download="${s.name}.pdf" class="text-xs text-lime-severo hover:underline font-semibold">Baixar PDF 📄</a>` : `<span class="text-xs text-gray-500">Sem PDF</span>`}
+                            <div class="flex gap-2">
+                                <button type="button" onclick="openEditSpreadsheetModal(${idx})" class="bg-navy-severo hover:bg-[#223247] text-white font-bold px-3 py-1.5 rounded-xl text-xs transition cursor-pointer">Editar</button>
+                                <button type="button" onclick="deleteSpreadsheet(${idx})" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white font-bold px-3 py-1.5 rounded-xl text-xs transition border border-red-500/30 cursor-pointer">Excluir</button>
                             </div>
                         </div>
-                    `;
-                    container.insertAdjacentHTML('beforeend', cardHTML);
-                });
-            } catch (err) {
-                console.error("Erro ao carregar planilhas:", err);
-                container.innerHTML = '<p class="text-xs text-rose-500 italic col-span-full">Erro ao carregar planilhas.</p>';
-            }
+                    </div>
+                `);
+            });
         }
 
         window.addNewSpreadsheet = async function(e) {
             e.preventDefault();
-            const name = document.getElementById('newSpreadsheetName').value;
-            const price = document.getElementById('newSpreadsheetValue').value;
-            const description = document.getElementById('newSpreadsheetDesc').value;
+            const name = document.getElementById('newSpreadsheetName').value.trim();
+            const price = document.getElementById('newSpreadsheetValue').value.trim();
+            const description = document.getElementById('newSpreadsheetDesc').value.trim();
             const fileInput = document.getElementById('newSpreadsheetFile');
 
-            if (!fileInput.files || !fileInput.files[0]) {
-                alert('Por favor, selecione um ficheiro PDF.');
-                return;
+            let fileUrl = '';
+            if (fileInput.files && fileInput.files[0]) {
+                fileUrl = await toBase64(fileInput.files[0]);
             }
 
-            try {
-                const fileUrl = await toBase64(fileInput.files[0]);
-                await addDoc(collection(db, "spreadsheets"), {
-                    name,
-                    price,
-                    description,
-                    fileUrl,
-                    createdAt: new Date().toISOString()
-                });
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.spreadsheets) || "[]");
+            list.push({ name, price, description, fileUrl });
+            localStorage.setItem(STORAGE_KEYS.spreadsheets, JSON.stringify(list));
 
-                document.getElementById('newSpreadsheetName').value = '';
-                document.getElementById('newSpreadsheetValue').value = '';
-                document.getElementById('newSpreadsheetDesc').value = '';
-                fileInput.value = '';
-
-                await loadSpreadsheets();
-                showToast();
-                alert('Planilha adicionada com sucesso!');
-            } catch (err) {
-                alert('Erro ao adicionar planilha: ' + err.message);
-            }
+            e.target.reset();
+            loadSpreadsheets();
+            showToast();
         }
 
-        window.deleteSpreadsheet = async function(id, btn) {
-            if (confirm('Tem certeza que deseja excluir esta planilha de treino?')) {
-                try {
-                    await deleteDoc(doc(db, "spreadsheets", id));
-                    btn.closest('.spreadsheet-card').remove();
-                    showToast();
-                } catch (err) {
-                    alert('Erro ao excluir: ' + err.message);
-                }
-            }
+        window.deleteSpreadsheet = function(idx) {
+            if (!confirm("Deseja excluir esta planilha?")) return;
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.spreadsheets) || "[]");
+            list.splice(idx, 1);
+            localStorage.setItem(STORAGE_KEYS.spreadsheets, JSON.stringify(list));
+            loadSpreadsheets();
+            showToast();
         }
 
-        window.openEditSpreadsheetModal = function(id, name, desc, url, price) {
-            document.getElementById('editSpreadsheetId').value = id;
-            document.getElementById('editSpreadsheetName').value = decodeURIComponent(name);
-            document.getElementById('editSpreadsheetValue').value = decodeURIComponent(price || "R$ 29,90");
-            document.getElementById('editSpreadsheetDesc').value = decodeURIComponent(desc);
+        window.openEditSpreadsheetModal = function(idx) {
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.spreadsheets) || "[]");
+            const s = list[idx];
+            if (!s) return;
+            document.getElementById('editSpreadsheetId').value = idx;
+            document.getElementById('editSpreadsheetName').value = s.name;
+            document.getElementById('editSpreadsheetValue').value = s.price;
+            document.getElementById('editSpreadsheetDesc').value = s.description;
             document.getElementById('editSpreadsheetFile').value = '';
             document.getElementById('editSpreadsheetModal').classList.remove('hidden');
         }
@@ -696,90 +558,47 @@
 
         window.saveEditedSpreadsheet = async function(e) {
             e.preventDefault();
-            const id = document.getElementById('editSpreadsheetId').value;
-            const name = document.getElementById('editSpreadsheetName').value;
-            const price = document.getElementById('editSpreadsheetValue').value;
-            const description = document.getElementById('editSpreadsheetDesc').value;
+            const idx = parseInt(document.getElementById('editSpreadsheetId').value, 10);
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.spreadsheets) || "[]");
+            if (!list[idx]) return;
+
+            list[idx].name = document.getElementById('editSpreadsheetName').value.trim();
+            list[idx].price = document.getElementById('editSpreadsheetValue').value.trim();
+            list[idx].description = document.getElementById('editSpreadsheetDesc').value.trim();
+
             const fileInput = document.getElementById('editSpreadsheetFile');
-
-            try {
-                const docRef = doc(db, "spreadsheets", id);
-                const docSnap = await getDoc(docRef);
-                let fileUrl = docSnap.exists() ? docSnap.data().fileUrl : '';
-
-                if (fileInput.files && fileInput.files[0]) {
-                    fileUrl = await toBase64(fileInput.files[0]);
-                }
-
-                await setDoc(docRef, { name, price, description, fileUrl }, { merge: true });
-                closeEditSpreadsheetModal();
-                await loadSpreadsheets();
-                showToast();
-                alert('Planilha atualizada com sucesso!');
-            } catch (err) {
-                alert('Erro ao atualizar planilha: ' + err.message);
+            if (fileInput.files && fileInput.files[0]) {
+                list[idx].fileUrl = await toBase64(fileInput.files[0]);
             }
+
+            localStorage.setItem(STORAGE_KEYS.spreadsheets, JSON.stringify(list));
+            closeEditSpreadsheetModal();
+            loadSpreadsheets();
+            showToast();
         }
 
-        // Auto-Save Bio / Conteúdo
-        async function loadBioContent() {
-            try {
-                const bioDoc = await getDoc(doc(db, "siteConfig", "bio"));
-                if (bioDoc.exists()) {
-                    const bio = bioDoc.data();
-                    document.getElementById('contentP1').value = bio.p1 || "";
-                    document.getElementById('contentP2').value = bio.p2 || "";
-                    document.getElementById('contentFisiculturismo').value = bio.fisiculturismo || "6 Anos";
-                    document.getElementById('contentPeso').value = bio.peso || "94kg → 68kg";
-                    document.getElementById('contentCitacao').value = bio.citacao || "";
-                }
-            } catch (err) {
-                console.error("Erro ao carregar conteúdo da bio:", err);
-            }
+        // Bio / Conteúdo
+        function loadBioContent() {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.bio) || "null") || defaultBio;
+            document.getElementById('contentP1').value = saved.p1 || "";
+            document.getElementById('contentP2').value = saved.p2 || "";
+            document.getElementById('contentCitacao').value = saved.citacao || "";
         }
 
-        window.autoSaveContent = async function() {
-            const p1 = document.getElementById('contentP1').value;
-            const p2 = document.getElementById('contentP2').value;
-            const fisiculturismo = document.getElementById('contentFisiculturismo').value;
-            const peso = document.getElementById('contentPeso').value;
-            const citacao = document.getElementById('contentCitacao').value;
-
-            try {
-                await setDoc(doc(db, "siteConfig", "bio"), { p1, p2, fisiculturismo, peso, citacao });
-                showToast();
-            } catch (error) {
-                console.error('Erro ao auto-guardar conteúdo:', error.message);
-            }
+        window.autoSaveContent = function() {
+            const bio = {
+                p1: document.getElementById('contentP1').value,
+                p2: document.getElementById('contentP2').value,
+                citacao: document.getElementById('contentCitacao').value
+            };
+            localStorage.setItem(STORAGE_KEYS.bio, JSON.stringify(bio));
+            showToast();
         }
 
-        // Gestão de Modalidades / Formas de Treino Dinâmicas
-        async function loadModalidadesContent() {
-            try {
-                const docSnap = await getDoc(doc(db, "siteConfig", "modalidades"));
-                let methods = [];
-                if (docSnap.exists() && docSnap.data().methods) {
-                    methods = docSnap.data().methods;
-                } else {
-                    methods = [
-                        {
-                            title: "Consultoria Online",
-                            desc: "Treino de onde estiver, com planilhas e orientações elaboradas sob medida para você ou em dupla (condição especial para casal).",
-                            items: ["Treinos estruturados para sua evolução", "Plano alimentar", "Flexibilidade de horários e locais"],
-                            btn: "Tirar Dúvidas - Consultoria Online"
-                        },
-                        {
-                            title: "Treinamento Presencial",
-                            desc: "Acompanhamento hora/aula individual ou em casal, com foco total na intensidade, segurança e cobrança mensal antecipada.",
-                            items: ["Aulas individuais ou em casal", "Plano alimentar", "Pagamento facilitado via Pix ou Cartão"],
-                            btn: "Tirar Dúvidas - Treinamento Presencial"
-                        }
-                    ];
-                }
-                renderModalidades(methods);
-            } catch (err) {
-                console.error("Erro ao carregar modalidades:", err);
-            }
+        // Modalidades
+        function loadModalidadesContent() {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.modalidades) || "null") || defaultModalidades;
+            renderModalidades(saved);
         }
 
         function renderModalidades(methods) {
@@ -789,29 +608,29 @@
             methods.forEach((m, index) => {
                 const itemsText = (m.items || []).join('\n');
                 const cardDiv = document.createElement('div');
-                cardDiv.className = "bg-gray-900 border border-gray-800 p-6 rounded-2xl space-y-4 modalidade-card";
+                cardDiv.className = "bg-black/80 border border-[#182433] p-6 rounded-2xl space-y-4 modalidade-card";
                 cardDiv.innerHTML = `
                     <div class="flex justify-between items-center">
-                        <span class="bg-amber-400/10 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-400/20">Método ${index + 1}</span>
-                        <button type="button" onclick="deleteModalidadeCard(this)" class="bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-gray-950 font-bold px-3 py-1.5 rounded-xl text-xs transition border border-rose-500/30 cursor-pointer">Excluir Método</button>
+                        <span class="bg-[#98cc19]/10 text-lime-severo text-xs font-bold px-2.5 py-1 rounded-lg border border-[#98cc19]/30">Método ${index + 1}</span>
+                        <button type="button" onclick="deleteModalidadeCard(this)" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white font-bold px-3 py-1.5 rounded-xl text-xs transition border border-red-500/30 cursor-pointer">Excluir Método</button>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Título</label>
-                        <input type="text" value="${m.title || ''}" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500 m-title" required>
+                        <input type="text" value="${m.title || ''}" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-title" required>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Descrição</label>
-                        <textarea rows="3" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500 m-desc" required>${m.desc || ''}</textarea>
+                        <textarea rows="3" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-desc" required>${m.desc || ''}</textarea>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Benefícios (Um por linha)</label>
-                        <textarea rows="3" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500 m-items" placeholder="- Item 1&#10;- Item 2" required>${itemsText}</textarea>
+                        <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Benefícios / Regras (Um por linha)</label>
+                        <textarea rows="3" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-items" required>${itemsText}</textarea>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Texto do Botão</label>
-                        <input type="text" value="${m.btn || ''}" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500 m-btn" required>
+                        <input type="text" value="${m.btn || ''}" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-btn" required>
                     </div>
-                    <button type="button" onclick="saveModalidadeCard(this)" class="w-full bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold py-3 rounded-xl transition shadow-lg text-sm cursor-pointer mt-2">Salvar Alterações</button>
+                    <button type="button" onclick="saveModalidadeCard()" class="w-full bg-lime-severo text-black font-extrabold py-3 rounded-xl transition shadow-lg text-sm cursor-pointer mt-2">Salvar Alterações</button>
                 `;
                 container.appendChild(cardDiv);
             });
@@ -820,82 +639,62 @@
         window.addNewModalidadeCard = function() {
             const container = document.getElementById('modalidadesContainer');
             const tempDiv = document.createElement('div');
-            tempDiv.className = "bg-gray-900 border border-gray-800 p-6 rounded-2xl space-y-4 modalidade-card";
+            tempDiv.className = "bg-black/80 border border-[#182433] p-6 rounded-2xl space-y-4 modalidade-card";
             tempDiv.innerHTML = `
                 <div class="flex justify-between items-center">
-                    <span class="bg-amber-400/10 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-400/20">Novo Método</span>
-                    <button type="button" onclick="deleteModalidadeCard(this)" class="bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-gray-950 font-bold px-3 py-1.5 rounded-xl text-xs transition border border-rose-500/30 cursor-pointer">Excluir Método</button>
+                    <span class="bg-[#98cc19]/10 text-lime-severo text-xs font-bold px-2.5 py-1 rounded-lg border border-[#98cc19]/30">Novo Método</span>
+                    <button type="button" onclick="deleteModalidadeCard(this)" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white font-bold px-3 py-1.5 rounded-xl text-xs transition border border-red-500/30 cursor-pointer">Excluir Método</button>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Título</label>
-                    <input type="text" placeholder="Ex: Consultoria VIP" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500 m-title" required>
+                    <input type="text" placeholder="Ex: Consultoria Casal" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-title" required>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Descrição</label>
-                    <textarea rows="3" placeholder="Descrição do novo método..." class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500 m-desc" required></textarea>
+                    <textarea rows="3" placeholder="Descrição do método..." class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-desc" required></textarea>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Benefícios (Um por linha)</label>
-                    <textarea rows="3" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500 m-items" placeholder="- Benefício 1&#10;- Benefício 2" required></textarea>
+                    <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Benefícios / Regras (Um por linha)</label>
+                    <textarea rows="3" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-items" required></textarea>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Texto do Botão</label>
-                    <input type="text" placeholder="Tirar Dúvidas - Novo Método" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500 m-btn" required>
+                    <input type="text" value="Tirar Dúvidas" class="w-full bg-navy-severo/40 border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo m-btn" required>
                 </div>
-                <button type="button" onclick="saveModalidadeCard(this)" class="w-full bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold py-3 rounded-xl transition shadow-lg text-sm cursor-pointer mt-2">Salvar Alterações</button>
+                <button type="button" onclick="saveModalidadeCard()" class="w-full bg-lime-severo text-black font-extrabold py-3 rounded-xl transition shadow-lg text-sm cursor-pointer mt-2">Salvar Alterações</button>
             `;
             container.appendChild(tempDiv);
         }
 
-        window.deleteModalidadeCard = async function(btn) {
-            if (confirm('Tem certeza que deseja excluir este método?')) {
-                btn.closest('.modalidade-card').remove();
-                await persistAllModalidades();
-            }
+        window.deleteModalidadeCard = function(btn) {
+            if (!confirm("Deseja excluir este método?")) return;
+            btn.closest('.modalidade-card').remove();
+            persistAllModalidades();
         }
 
-        window.saveModalidadeCard = async function(btn) {
-            await persistAllModalidades();
-            alert('Alterações salvas com sucesso!');
+        window.saveModalidadeCard = function() {
+            persistAllModalidades();
+            showToast();
         }
 
-        async function persistAllModalidades() {
+        function persistAllModalidades() {
             const cards = document.querySelectorAll('.modalidade-card');
-            let methods = [];
+            const methods = [];
             cards.forEach(card => {
-                const title = card.querySelector('.m-title').value;
-                const desc = card.querySelector('.m-desc').value;
-                const itemsStr = card.querySelector('.m-items').value;
-                const items = itemsStr.split('\n').map(i => i.trim()).filter(i => i !== '');
-                const btnText = card.querySelector('.m-btn').value;
-
-                methods.push({ title, desc, items, btn: btnText });
+                methods.push({
+                    title: card.querySelector('.m-title').value,
+                    desc: card.querySelector('.m-desc').value,
+                    items: card.querySelector('.m-items').value.split('\n').map(i => i.trim()).filter(Boolean),
+                    btn: card.querySelector('.m-btn').value
+                });
             });
-
-            try {
-                await setDoc(doc(db, "siteConfig", "modalidades"), { methods });
-                showToast();
-            } catch (error) {
-                console.error('Erro ao guardar modalidades:', error.message);
-                alert('Erro ao guardar no Firebase: ' + error.message);
-            }
+            localStorage.setItem(STORAGE_KEYS.modalidades, JSON.stringify(methods));
         }
 
-        // Gestão de Ordem das Secções
-        async function loadSectionsOrder() {
-            try {
-                const docSnap = await getDoc(doc(db, "siteConfig", "sectionsOrder"));
-                let order = [];
-                if (docSnap.exists() && docSnap.data().order) {
-                    order = docSnap.data().order;
-                } else {
-                    order = defaultSections.map(s => s.id);
-                }
-                renderSectionsOrderUI(order);
-            } catch (err) {
-                console.error("Erro ao carregar ordem das secções:", err);
-                renderSectionsOrderUI(defaultSections.map(s => s.id));
-            }
+        // Ordem das Seções
+        function loadSectionsOrder() {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.sectionsOrder) || "null") || defaultSections.map(s => s.id);
+            renderSectionsOrderUI(saved);
         }
 
         function renderSectionsOrderUI(orderIds) {
@@ -905,23 +704,23 @@
             orderIds.forEach((id, index) => {
                 const sec = defaultSections.find(s => s.id === id) || { id, name: id };
                 const itemDiv = document.createElement('div');
-                itemDiv.className = "bg-gray-900 border border-gray-800 p-4 rounded-2xl flex items-center justify-between section-order-item";
+                itemDiv.className = "bg-black/80 border border-[#182433] p-4 rounded-2xl flex items-center justify-between section-order-item";
                 itemDiv.dataset.id = sec.id;
                 itemDiv.innerHTML = `
                     <div class="flex items-center gap-3">
-                        <span class="bg-amber-500 text-gray-950 font-extrabold w-7 h-7 rounded-xl flex items-center justify-center text-xs section-pos">${index + 1}</span>
+                        <span class="bg-[#98cc19] text-black font-extrabold w-7 h-7 rounded-xl flex items-center justify-center text-xs section-pos">${index + 1}</span>
                         <span class="font-bold text-white text-sm">${sec.name}</span>
                     </div>
                     <div class="flex gap-1">
-                        <button type="button" onclick="moveSection(this, -1)" class="bg-gray-800 hover:bg-gray-700 text-white w-8 h-8 rounded-xl text-xs font-bold transition flex items-center justify-center cursor-pointer" title="Subir">▲</button>
-                        <button type="button" onclick="moveSection(this, 1)" class="bg-gray-800 hover:bg-gray-700 text-white w-8 h-8 rounded-xl text-xs font-bold transition flex items-center justify-center cursor-pointer" title="Descer">▼</button>
+                        <button type="button" onclick="moveSection(this, -1)" class="bg-navy-severo hover:bg-[#223247] text-white w-8 h-8 rounded-xl text-xs font-bold transition flex items-center justify-center cursor-pointer" title="Subir">▲</button>
+                        <button type="button" onclick="moveSection(this, 1)" class="bg-navy-severo hover:bg-[#223247] text-white w-8 h-8 rounded-xl text-xs font-bold transition flex items-center justify-center cursor-pointer" title="Descer">▼</button>
                     </div>
                 `;
                 container.appendChild(itemDiv);
             });
         }
 
-        window.moveSection = async function(btn, direction) {
+        window.moveSection = function(btn, direction) {
             const item = btn.closest('.section-order-item');
             const parent = item.parentNode;
             if (direction === -1 && item.previousElementSibling) {
@@ -930,7 +729,7 @@
                 parent.insertBefore(item.nextElementSibling, item);
             }
             updateSectionPositions();
-            await triggerAutoSaveSectionsOrder();
+            triggerAutoSaveSectionsOrder();
         }
 
         function updateSectionPositions() {
@@ -941,22 +740,14 @@
             });
         }
 
-        async function triggerAutoSaveSectionsOrder() {
+        function triggerAutoSaveSectionsOrder() {
             const items = document.querySelectorAll('#sectionsOrderContainer .section-order-item');
-            let order = [];
-            items.forEach(item => {
-                order.push(item.dataset.id);
-            });
-
-            try {
-                await setDoc(doc(db, "siteConfig", "sectionsOrder"), { order });
-                showToast();
-            } catch (err) {
-                console.error("Erro ao guardar ordem das secções:", err);
-            }
+            const order = Array.from(items).map(item => item.dataset.id);
+            localStorage.setItem(STORAGE_KEYS.sectionsOrder, JSON.stringify(order));
+            showToast();
         }
 
-        // Variáveis de Recorte com Cropper.js
+        // Cropper.js
         let cropper = null;
         let activeCardForCrop = null;
 
@@ -971,18 +762,16 @@
                 imgTarget.src = e.target.result;
                 document.getElementById('cropModal').classList.remove('hidden');
 
-                if (cropper) {
-                    cropper.destroy();
-                }
+                if (cropper) cropper.destroy();
                 cropper = new Cropper(imgTarget, {
                     aspectRatio: 4 / 5,
                     viewMode: 1,
                     autoCropArea: 1,
-                    responsive: true,
+                    responsive: true
                 });
             };
             reader.readAsDataURL(file);
-            input.value = ''; // Limpa o input para permitir selecionar a mesma imagem novamente se necessário
+            input.value = '';
         }
 
         window.closeCropModal = function() {
@@ -1004,7 +793,6 @@
             });
 
             const croppedBase64 = canvas.toDataURL('image/jpeg', 0.9);
-
             const imgEl = activeCardForCrop.querySelector('.item-img');
             if (imgEl) {
                 imgEl.src = croppedBase64;
@@ -1016,85 +804,69 @@
             updateGroupCover(groupCard);
             closeCropModal();
             triggerAutoSaveCarousels();
-            showToast();
         }
 
-        // Auto-Save Gestão de Carrosséis
-        async function loadCarouselContent() {
-            try {
-                const carouselDoc = await getDoc(doc(db, "siteConfig", "carousel"));
-                let groups = [];
-
-                if (carouselDoc.exists()) {
-                    const data = carouselDoc.data();
-                    if (data.groups && Array.isArray(data.groups)) {
-                        groups = data.groups;
-                    }
-                }
-
-                renderCarouselGroups(groups);
-            } catch (err) {
-                console.error("Erro ao carregar carrosséis:", err);
-            }
+        // Carrosséis Locais
+        function loadCarouselContent() {
+            const data = JSON.parse(localStorage.getItem(STORAGE_KEYS.carousel) || "null");
+            const groups = (data && Array.isArray(data.groups)) ? data.groups : [];
+            renderCarouselGroups(groups);
         }
 
         function renderCarouselGroups(groups) {
             const container = document.getElementById('carouselGroupsContainer');
             container.innerHTML = '';
-
             groups.forEach((group, gIndex) => {
-                const card = appendGroupCard(group, gIndex, false);
-                container.appendChild(card);
+                container.appendChild(appendGroupCard(group, gIndex, false));
             });
             updateAllGroupBadges();
         }
 
         function appendGroupCard(group = { title: '', desc: '', items: [] }, gIndex = 0, startOpen = false) {
             const groupDiv = document.createElement('div');
-            groupDiv.className = "bg-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8 space-y-6 carousel-group-card";
-            
+            groupDiv.className = "bg-navy-severo/30 border border-[#182433] rounded-3xl p-6 sm:p-8 space-y-6 carousel-group-card";
             const firstImg = (group.items && group.items.length > 0) ? group.items[0].image : 'logo.png';
 
             let itemsHTML = '';
             if (group.items && group.items.length > 0) {
                 group.items.forEach((item, iIndex) => {
                     itemsHTML += `
-                        <div class="bg-gray-900 border border-gray-800 p-4 rounded-2xl flex flex-col justify-between carousel-item-card" data-image="${item.image}">
+                        <div class="bg-black/85 border border-[#182433] p-4 rounded-2xl flex flex-col justify-between carousel-item-card" data-image="${item.image}">
                             <div>
                                 <div class="flex justify-between items-center mb-3">
-                                    <span class="bg-amber-400/10 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-400/20">Imagem <span class="item-pos">${iIndex + 1}</span></span>
+                                    <span class="bg-[#98cc19]/10 text-lime-severo text-xs font-bold px-2.5 py-1 rounded-lg border border-[#98cc19]/30">Imagem <span class="item-pos">${iIndex + 1}</span></span>
                                     <div class="flex gap-1">
-                                        <button type="button" onclick="moveCarouselItemWithinGroup(this, -1)" class="bg-gray-800 hover:bg-gray-700 text-white w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer" title="Mover">▲</button>
-                                        <button type="button" onclick="moveCarouselItemWithinGroup(this, 1)" class="bg-gray-800 hover:bg-gray-700 text-white w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer" title="Mover">▼</button>
+                                        <button type="button" onclick="moveCarouselItemWithinGroup(this, -1)" class="bg-navy-severo hover:bg-[#223247] text-white w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer" title="Mover">▲</button>
+                                        <button type="button" onclick="moveCarouselItemWithinGroup(this, 1)" class="bg-navy-severo hover:bg-[#223247] text-white w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer" title="Mover">▼</button>
                                     </div>
                                 </div>
-                                <div class="h-44 bg-black rounded-xl mb-3 flex items-center justify-center overflow-hidden border border-gray-800 relative">
+                                <div class="h-44 bg-black rounded-xl mb-3 flex items-center justify-center overflow-hidden border border-[#182433] relative">
                                     <img src="${item.image}" class="w-full h-full object-cover item-img">
                                 </div>
                                 <div class="space-y-2 mb-2">
                                     <label class="block text-[10px] uppercase font-bold text-gray-400">Tempo (segundos)</label>
-                                    <input type="number" value="${item.time || 6}" min="2" max="30" required onblur="triggerAutoSaveCarousels()" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-3 py-2 text-white text-xs item-time-input">
+                                    <input type="number" value="${item.time || 6}" min="2" max="30" required onblur="triggerAutoSaveCarousels()" class="w-full bg-black border border-[#182433] rounded-xl px-3 py-2 text-white text-xs item-time-input">
                                 </div>
                             </div>
-                            <div class="flex gap-2 mt-4 pt-3 border-t border-gray-800">
-                                <label class="w-1/2 bg-blue-500/20 hover:bg-blue-500 text-blue-300 hover:text-gray-950 font-bold py-2 rounded-xl text-xs transition border border-blue-500/30 cursor-pointer text-center block">
+                            <div class="flex gap-2 mt-4 pt-3 border-t border-[#182433]">
+                                <label class="w-1/2 bg-navy-severo hover:bg-[#223247] text-white font-bold py-2 rounded-xl text-xs transition cursor-pointer text-center block">
                                     Trocar / Recortar
                                     <input type="file" accept="image/*" class="hidden" onchange="openCropModalForInput(this)">
                                 </label>
-                                <button type="button" onclick="const gCard = this.closest('.carousel-group-card'); this.closest('.carousel-item-card').remove(); checkEmptyGroup(gCard); updateGroupCover(gCard); triggerAutoSaveCarousels();" class="w-1/2 bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-gray-950 font-bold py-2 rounded-xl text-xs transition border border-rose-500/30 cursor-pointer">Excluir</button>
+                                <button type="button" onclick="const gCard = this.closest('.carousel-group-card'); this.closest('.carousel-item-card').remove(); checkEmptyGroup(gCard); updateGroupCover(gCard); triggerAutoSaveCarousels();" class="w-1/2 bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white font-bold py-2 rounded-xl text-xs transition border border-red-500/30 cursor-pointer">Excluir</button>
                             </div>
                         </div>
                     `;
                 });
             } else {
-                itemsHTML = `<p class="text-xs text-gray-500 italic col-span-full empty-msg">Nenhuma imagem adicionada ainda neste conjunto.</p>`;
+                itemsHTML = `<p class="text-xs text-gray-400 italic col-span-full empty-msg">Nenhuma imagem adicionada ainda neste conjunto.</p>`;
             }
 
             groupDiv.innerHTML = `
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div class="flex items-center gap-4">
-                        <span class="bg-amber-500 text-gray-950 font-extrabold w-8 h-8 rounded-xl flex items-center justify-center text-sm group-index-badge">1</span>
-                        <div class="w-16 h-16 bg-black rounded-xl overflow-hidden border border-gray-800 flex items-center justify-center flex-shrink-0">
+                        <span class="bg-[#98cc19] text-black font-extrabold w-8 h-8 rounded-xl flex items-center justify-center text-sm group-index-badge">1</span>
+                        <div class="w-16 h-16 bg-black rounded-xl overflow-hidden border border-[#182433] flex items-center justify-center flex-shrink-0">
                             <img src="${firstImg}" class="w-full h-full object-cover group-cover-img">
                         </div>
                         <div>
@@ -1103,28 +875,28 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-2 flex-wrap">
-                        <button type="button" onclick="toggleEditGroup(this)" class="bg-blue-500/20 hover:bg-blue-500 text-blue-300 hover:text-gray-950 font-bold px-4 py-2 rounded-xl text-xs transition border border-blue-500/30 cursor-pointer">Editar</button>
-                        <button type="button" onclick="moveCarouselGroup(this, -1)" class="bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-300 font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer" title="Posicionar Acima">▲</button>
-                        <button type="button" onclick="moveCarouselGroup(this, 1)" class="bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-300 font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer" title="Posicionar Abaixo">▼</button>
-                        <button type="button" onclick="deleteCarouselGroup(this)" class="bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-gray-950 font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer">Excluir</button>
+                        <button type="button" onclick="toggleEditGroup(this)" class="bg-navy-severo hover:bg-[#223247] text-white font-bold px-4 py-2 rounded-xl text-xs transition cursor-pointer">Editar</button>
+                        <button type="button" onclick="moveCarouselGroup(this, -1)" class="bg-black hover:bg-navy-severo border border-[#182433] text-gray-300 font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer" title="Posicionar Acima">▲</button>
+                        <button type="button" onclick="moveCarouselGroup(this, 1)" class="bg-black hover:bg-navy-severo border border-[#182433] text-gray-300 font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer" title="Posicionar Abaixo">▼</button>
+                        <button type="button" onclick="deleteCarouselGroup(this)" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer">Excluir</button>
                     </div>
                 </div>
 
-                <div class="group-editor-body ${startOpen ? '' : 'hidden'} space-y-6 pt-6 border-t border-gray-800">
+                <div class="group-editor-body ${startOpen ? '' : 'hidden'} space-y-6 pt-6 border-t border-[#182433]">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Título do Conjunto</label>
-                            <input type="text" value="${group.title || ''}" oninput="updateGroupHeaderPreview(this)" onblur="triggerAutoSaveCarousels()" required class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500 group-title-input">
+                            <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Título do Conjunto</label>
+                            <input type="text" value="${group.title || ''}" oninput="updateGroupHeaderPreview(this)" onblur="triggerAutoSaveCarousels()" required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo group-title-input">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase text-amber-400 mb-1">Descrição / Subtítulo do Conjunto</label>
-                            <input type="text" value="${group.desc || ''}" oninput="updateGroupHeaderPreview(this)" onblur="triggerAutoSaveCarousels()" required class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500 group-desc-input">
+                            <label class="block text-xs font-semibold uppercase text-lime-severo mb-1">Descrição / Subtítulo do Conjunto</label>
+                            <input type="text" value="${group.desc || ''}" oninput="updateGroupHeaderPreview(this)" onblur="triggerAutoSaveCarousels()" required class="w-full bg-black border border-[#182433] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none border-lime-severo group-desc-input">
                         </div>
                     </div>
                     <div>
                         <div class="flex justify-between items-center mb-4">
                             <span class="text-xs uppercase font-bold text-gray-400 tracking-wider">Imagens deste Conjunto</span>
-                            <button type="button" onclick="addNewImageRowToGroup(this)" class="bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-gray-950 font-bold px-3 py-1.5 rounded-xl text-xs transition border border-amber-500/30 cursor-pointer">+ Adicionar Imagem</button>
+                            <button type="button" onclick="addNewImageRowToGroup(this)" class="bg-lime-severo text-black font-bold px-3 py-1.5 rounded-xl text-xs transition cursor-pointer">+ Adicionar Imagem</button>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 group-items-grid">
                             ${itemsHTML}
@@ -1136,33 +908,27 @@
         }
 
         window.toggleEditGroup = function(btn) {
-            const card = btn.closest('.carousel-group-card');
-            const body = card.querySelector('.group-editor-body');
-            body.classList.toggle('hidden');
+            btn.closest('.carousel-group-card').querySelector('.group-editor-body').classList.toggle('hidden');
         }
 
         window.updateGroupHeaderPreview = function(input) {
             const card = input.closest('.carousel-group-card');
-            const titleVal = card.querySelector('.group-title-input').value;
-            const descVal = card.querySelector('.group-desc-input').value;
-            card.querySelector('.group-title-display').textContent = titleVal || 'Conjunto de Carrossel';
-            card.querySelector('.group-desc-display').textContent = descVal || 'Sem descrição';
+            card.querySelector('.group-title-display').textContent = card.querySelector('.group-title-input').value || 'Conjunto de Carrossel';
+            card.querySelector('.group-desc-display').textContent = card.querySelector('.group-desc-input').value || 'Sem descrição';
         }
 
         window.addNewCarouselGroup = function() {
             const container = document.getElementById('carouselGroupsContainer');
-            const newCard = appendGroupCard({ title: '', desc: '', items: [] }, 0, true);
-            container.prepend(newCard);
+            container.prepend(appendGroupCard({ title: '', desc: '', items: [] }, 0, true));
             updateAllGroupBadges();
             triggerAutoSaveCarousels();
         }
 
         window.deleteCarouselGroup = function(btn) {
-            if (confirm('Tem certeza que deseja excluir este conjunto de carrossel inteiro?')) {
-                btn.closest('.carousel-group-card').remove();
-                updateAllGroupBadges();
-                triggerAutoSaveCarousels();
-            }
+            if (!confirm("Deseja excluir este conjunto de carrossel?")) return;
+            btn.closest('.carousel-group-card').remove();
+            updateAllGroupBadges();
+            triggerAutoSaveCarousels();
         }
 
         window.moveCarouselGroup = function(btn, direction) {
@@ -1178,8 +944,7 @@
         }
 
         function updateAllGroupBadges() {
-            const cards = document.querySelectorAll('#carouselGroupsContainer .carousel-group-card');
-            cards.forEach((card, index) => {
+            document.querySelectorAll('#carouselGroupsContainer .carousel-group-card').forEach((card, index) => {
                 const badge = card.querySelector('.group-index-badge');
                 if (badge) badge.textContent = index + 1;
             });
@@ -1188,26 +953,25 @@
         window.addNewImageRowToGroup = function(btn) {
             const groupCard = btn.closest('.carousel-group-card');
             const grid = groupCard.querySelector('.group-items-grid');
-            
             const emptyMsg = grid.querySelector('.empty-msg');
             if (emptyMsg) emptyMsg.remove();
 
             const tempDiv = document.createElement('div');
-            tempDiv.className = "bg-gray-900 border border-gray-800 p-4 rounded-2xl flex flex-col justify-between carousel-item-card";
+            tempDiv.className = "bg-black/85 border border-[#182433] p-4 rounded-2xl flex flex-col justify-between carousel-item-card";
             tempDiv.dataset.image = "";
             tempDiv.innerHTML = `
                 <div>
                     <div class="flex justify-between items-center mb-3">
-                        <span class="bg-amber-400/10 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-400/20">Imagem <span class="item-pos">1</span></span>
+                        <span class="bg-[#98cc19]/10 text-lime-severo text-xs font-bold px-2.5 py-1 rounded-lg border border-[#98cc19]/30">Imagem <span class="item-pos">1</span></span>
                         <div class="flex gap-1">
-                            <button type="button" onclick="moveCarouselItemWithinGroup(this, -1)" class="bg-gray-800 hover:bg-gray-700 text-white w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer" title="Mover">▲</button>
-                            <button type="button" onclick="moveCarouselItemWithinGroup(this, 1)" class="bg-gray-800 hover:bg-gray-700 text-white w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer" title="Mover">▼</button>
+                            <button type="button" onclick="moveCarouselItemWithinGroup(this, -1)" class="bg-navy-severo hover:bg-[#223247] text-white w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer" title="Mover">▲</button>
+                            <button type="button" onclick="moveCarouselItemWithinGroup(this, 1)" class="bg-navy-severo hover:bg-[#223247] text-white w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer" title="Mover">▼</button>
                         </div>
                     </div>
-                    <div class="h-44 bg-black rounded-xl mb-3 flex items-center justify-center overflow-hidden border border-gray-800 relative">
+                    <div class="h-44 bg-black rounded-xl mb-3 flex items-center justify-center overflow-hidden border border-[#182433] relative">
                         <img src="logo.png" class="w-full h-full object-cover item-img opacity-40">
                         <div class="absolute inset-0 flex items-center justify-center p-4">
-                            <label class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow-lg transition text-center block">
+                            <label class="bg-lime-severo text-black font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow-lg transition text-center block">
                                 Escolher e Recortar Imagem
                                 <input type="file" accept="image/*" class="hidden" onchange="openCropModalForInput(this)">
                             </label>
@@ -1215,14 +979,13 @@
                     </div>
                     <div class="space-y-2 mb-2">
                         <label class="block text-[10px] uppercase font-bold text-gray-400">Tempo (segundos)</label>
-                        <input type="number" value="6" min="2" max="30" required onblur="triggerAutoSaveCarousels()" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-3 py-2 text-white text-xs item-time-input">
+                        <input type="number" value="6" min="2" max="30" required onblur="triggerAutoSaveCarousels()" class="w-full bg-black border border-[#182433] rounded-xl px-3 py-2 text-white text-xs item-time-input">
                     </div>
                 </div>
-                <div class="flex gap-2 mt-2 pt-2 border-t border-gray-800">
-                    <button type="button" onclick="const gCard = this.closest('.carousel-group-card'); this.closest('.carousel-item-card').remove(); checkEmptyGroup(gCard); updateGroupCover(gCard); triggerAutoSaveCarousels();" class="w-full bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-gray-950 font-bold py-2 rounded-xl text-xs transition border border-rose-500/30 cursor-pointer">Remover</button>
+                <div class="flex gap-2 mt-2 pt-2 border-t border-[#182433]">
+                    <button type="button" onclick="const gCard = this.closest('.carousel-group-card'); this.closest('.carousel-item-card').remove(); checkEmptyGroup(gCard); updateGroupCover(gCard); triggerAutoSaveCarousels();" class="w-full bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white font-bold py-2 rounded-xl text-xs transition border border-red-500/30 cursor-pointer">Remover</button>
                 </div>
             `;
-            // INSERE NO TOPO DA LISTA (PREPEND)
             grid.prepend(tempDiv);
             updateGroupPositions(groupCard);
         }
@@ -1243,15 +1006,15 @@
 
         function updateGroupPositions(groupCard) {
             if (!groupCard) return;
-            const cards = groupCard.querySelectorAll('.carousel-item-card');
-            cards.forEach((card, index) => {
+            groupCard.querySelectorAll('.carousel-item-card').forEach((card, index) => {
                 const pos = card.querySelector('.item-pos');
                 if (pos) pos.textContent = index + 1;
             });
         }
 
         function updateGroupCover(groupCard) {
-            const firstCardImg = groupCard.querySelector('.carousel-item-card .item-img');
+            if (!groupCard) return;
+            const firstImg = groupCard.querySelector('.carousel-item-card .item-img');
             const coverImg = groupCard.querySelector('.group-cover-img');
             if (firstImg && coverImg && !firstImg.classList.contains('opacity-40')) {
                 coverImg.src = firstImg.src;
@@ -1262,46 +1025,31 @@
 
         window.checkEmptyGroup = function(groupCard) {
             const grid = groupCard.querySelector('.group-items-grid');
-            const cards = grid.querySelectorAll('.carousel-item-card');
-            if (cards.length === 0) {
-                grid.innerHTML = `<p class="text-xs text-gray-500 italic col-span-full empty-msg">Nenhuma imagem adicionada ainda neste conjunto.</p>`;
+            if (!grid.querySelectorAll('.carousel-item-card').length) {
+                grid.innerHTML = `<p class="text-xs text-gray-400 italic col-span-full empty-msg">Nenhuma imagem adicionada ainda neste conjunto.</p>`;
             }
         }
 
-        window.triggerAutoSaveCarousels = async function() {
+        window.triggerAutoSaveCarousels = function() {
             const groupCards = document.querySelectorAll('.carousel-group-card');
-            let groups = [];
+            const groups = [];
 
-            for (let gCard of groupCards) {
-                const titleInput = gCard.querySelector('.group-title-input');
-                const descInput = gCard.querySelector('.group-desc-input');
-                const title = titleInput ? titleInput.value : '';
-                const desc = descInput ? descInput.value : '';
-                
-                const itemCards = gCard.querySelectorAll('.carousel-item-card');
-                let items = [];
+            groupCards.forEach(gCard => {
+                const title = gCard.querySelector('.group-title-input')?.value || '';
+                const desc = gCard.querySelector('.group-desc-input')?.value || '';
+                const items = [];
 
-                for (let iCard of itemCards) {
-                    const timeInput = iCard.querySelector('.item-time-input');
-                    const time = timeInput ? parseInt(timeInput.value || 6) : 6;
+                gCard.querySelectorAll('.carousel-item-card').forEach(iCard => {
+                    const time = parseInt(iCard.querySelector('.item-time-input')?.value || 6, 10);
                     const image = iCard.dataset.image || '';
+                    if (image) items.push({ image, time });
+                });
 
-                    if (image && image !== '') {
-                        items.push({ image, time });
-                    }
-                }
+                if (items.length > 0) groups.push({ title, desc, items });
+            });
 
-                if (items.length > 0) {
-                    groups.push({ title, desc, items });
-                }
-            }
-
-            try {
-                await setDoc(doc(db, "siteConfig", "carousel"), { groups });
-                showToast();
-            } catch (error) {
-                console.error('Erro ao auto-guardar carrosséis:', error.message);
-            }
+            localStorage.setItem(STORAGE_KEYS.carousel, JSON.stringify({ groups }));
+            showToast();
         }
 
         function toBase64(file) {
