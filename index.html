@@ -420,7 +420,7 @@
         </nav>
     </div>
 
-    <!-- Hero Section com a Logo Grande e Menu Logo Abaixo -->
+    <!-- Hero Section com a Logo Grande -->
     <section class="hero-bg min-h-screen flex flex-col justify-between pt-6 pb-6 px-6 text-center border-b border-[#182433]">
         <div></div>
 
@@ -438,17 +438,9 @@
             </div>
         </div>
 
-        <!-- Menu de Navegação Abaixo do Hero -->
-        <div class="space-y-5">
+        <!-- Indicador de Rolagem Abaixo do Hero -->
+        <div class="pt-4">
             <div class="scroll-cue hidden sm:block" aria-hidden="true"></div>
-            <nav class="max-w-4xl mx-auto w-full nav-glass rounded-2xl p-3 mt-4 flex flex-wrap justify-center gap-6 text-sm font-semibold text-gray-300">
-                <a href="#historia" class="hover:text-[#98cc19] transition">Quem Sou</a>
-                <!-- <a href="#metodo" class="hover:text-[#98cc19] transition">O Método</a> -->
-                <a href="#modalidades" class="hover:text-[#98cc19] transition">Modalidades e Planos</a>
-                <a href="#resultados" class="hover:text-[#98cc19] transition">Resultados</a>
-                <!-- <a href="#planilhas" class="hover:text-[#98cc19] transition">Planilhas</a> -->
-                <a href="#relatos" class="hover:text-[#98cc19] transition">Relatos</a>
-            </nav>
         </div>
     </section>
 
@@ -1035,7 +1027,7 @@
         (function () {
             var nav = document.getElementById('topNav'), hero = document.querySelector('.hero-bg');
             var navLinks = document.querySelectorAll('.nav-glass a[href^="#"]');
-            var sectionIds = ['historia', 'modalidades', 'resultados', 'relatos', 'duvidas'];
+            var sectionIds = ['historia', 'modalidades', 'resultados', 'relatos'];
 
             function updateActiveNav() {
                 var scrollPos = window.scrollY + window.innerHeight * 0.35;
@@ -1051,9 +1043,6 @@
                                 currentId = sectionIds[i];
                             }
                         }
-                    }
-                    if (!currentId && (window.innerHeight + window.scrollY) >= document.body.scrollHeight - 40) {
-                        currentId = 'duvidas';
                     }
                 }
 
