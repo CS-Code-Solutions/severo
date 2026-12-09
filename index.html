@@ -104,7 +104,7 @@
         <!-- Menu de Navegação Abaixo do Hero -->
         <nav class="max-w-4xl mx-auto w-full bg-black/90 backdrop-blur border border-[#182433] rounded-2xl p-3 mt-4 flex flex-wrap justify-center gap-6 text-sm font-semibold text-gray-300">
             <a href="#historia" class="hover:text-[#98cc19] transition">Quem Sou</a>
-            <a href="#metodo" class="hover:text-[#98cc19] transition">O Método</a>
+            <!-- <a href="#metodo" class="hover:text-[#98cc19] transition">O Método</a> -->
             <a href="#modalidades" class="hover:text-[#98cc19] transition">Modalidades e Planos</a>
             <a href="#planilhas" class="hover:text-[#98cc19] transition">Planilhas</a>
             <a href="#relatos" class="hover:text-[#98cc19] transition">Relatos</a>
@@ -150,8 +150,8 @@
             </div>
         </section>
 
-        <!-- SECÇÃO: O MÉTODO -->
-        <section id="metodo" data-section-id="metodo" class="py-6 space-y-6">
+        <!-- SECÇÃO: O MÉTODO (DESATIVADA TEMPORARIAMENTE - NÃO EXCLUÍDA) -->
+        <section id="metodo" data-section-id="metodo" class="hidden py-6 space-y-6">
             <div class="text-center">
                 <span class="text-lime-severo font-bold tracking-widest uppercase text-xs bg-[#98cc19]/10 px-4 py-1.5 rounded-full border border-[#98cc19]/30 inline-block drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">Metodologia Severo</span>
             </div>
@@ -328,13 +328,18 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
+        // Flag de controle temporário da seção "O Método" (mude para true para reativar)
+        const METODO_SECTION_ENABLED = false;
+
         let activePixKey = "83430164087";
 
         document.addEventListener("DOMContentLoaded", async function() {
             await loadPublicPixKey();
             await loadPublicBio();
             await loadPublicModalidades();
-            await loadPublicCarousels();
+            if (METODO_SECTION_ENABLED) {
+                await loadPublicCarousels();
+            }
             await loadPublicTestimonials();
             await loadPublicSpreadsheets();
             await applySectionsOrder();
@@ -358,6 +363,7 @@
                     const order = docSnap.data().order;
                     const container = document.getElementById('mainSectionsContainer');
                     order.forEach(id => {
+                        if (id === 'metodo' && !METODO_SECTION_ENABLED) return;
                         const sectionEl = container.querySelector(`[data-section-id="${id}"]`);
                         if (sectionEl) {
                             container.appendChild(sectionEl);
