@@ -311,347 +311,145 @@
         <p class="text-gray-500">Powered by <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" class="text-gray-300 hover:text-[#98cc19] transition">CS Code Solutions</a></p>
     </footer>
 
-    <!-- Script Firebase e Lógica Pública -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, doc, getDoc, collection, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyDsoyXz4x2BGXHmm-iPb56fn6K07AXOgSY",
-            authDomain: "diegopersonal-9be2f.firebaseapp.com",
-            projectId: "diegopersonal-9be2f",
-            storageBucket: "diegopersonal-9be2f.firebasestorage.app",
-            messagingSenderId: "263464241505",
-            appId: "1:263464241505:web:a8eabb265936626f905d20"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-
+    <!-- Lógica Local (Sem conexão com banco de outro personal) -->
+    <script>
         // Flag de controle temporário da seção "O Método" (mude para true para reativar)
         const METODO_SECTION_ENABLED = false;
 
+        // Chave Pix local temporária (ajuste quando criar o banco exclusivo do Severo)
         let activePixKey = "83430164087";
 
-        document.addEventListener("DOMContentLoaded", async function() {
-            await loadPublicPixKey();
-            await loadPublicBio();
-            await loadPublicModalidades();
-            if (METODO_SECTION_ENABLED) {
-                await loadPublicCarousels();
+        const localModalidades = [
+            {
+                badge: "CONSULTORIA ONLINE • +1 MÊS DE BRINDE",
+                title: "Consultoria Online",
+                desc: "Treine com propósito e resultados de verdade. Planos personalizados para sua rotina, objetivos, cadastro no app, anamnese completa, ajustes contínuos e feedbacks semanais.",
+                plans: [
+                    { name: "Plano Bimestral", price: "R$ 350,00", note: "Iniciar ou retomar o ritmo com consistência" },
+                    { name: "Plano Trimestral (Mais Escolhido)", price: "R$ 450,00", note: "Evolução estruturada e progressão em 3 meses" },
+                    { name: "Plano Semestral", price: "R$ 750,00", note: "Constância por metade do ano e evolução sólida" }
+                ],
+                items: [
+                    "Treino 100% personalizado para o seu objetivo",
+                    "Cadastro no app, anamnese completa e suporte direto",
+                    "Acompanha +1 mês de brinde"
+                ],
+                btn: "Consultar Planos - Consultoria Online"
+            },
+            {
+                badge: "CONSULTORIA PRESENCIAL",
+                title: "Treinamento Presencial",
+                desc: "Aulas presenciais personalizadas com correção técnica, ajustes e evolução contínua em cada treino, além de descontos exclusivos para planos semanal, quinzenal ou mensal.",
+                plans: [
+                    { name: "Aula Programada", price: "R$ 70,00", note: "Agendamento prévio + pagamento antecipado" },
+                    { name: "Aula Avulsa", price: "R$ 100,00", note: "Pagamento no dia" }
+                ],
+                items: [
+                    "Desconto exclusivo para planos semanal, quinzenal ou mensal",
+                    "Vagas limitadas • Atrasos sujeitos a multa e/ou juros",
+                    "Cancelamento/remarcação com no mínimo 24h de antecedência"
+                ],
+                btn: "Garantir Horário - Presencial"
             }
-            await loadPublicTestimonials();
-            await loadPublicSpreadsheets();
-            await applySectionsOrder();
+        ];
+
+        const localSpreadsheets = [];
+
+        const defaultTestimonials = [
+            {
+                message: "Treino estruturado, acompanhamento próximo e ajustes constantes fizeram toda a diferença na minha evolução.",
+                name: "Aluno(a) • Consultoria Online",
+                service: "Consultoria Online"
+            },
+            {
+                message: "A correção técnica e o foco em cada aula presencial elevaram o nível dos meus treinos desde a primeira semana.",
+                name: "Aluno(a) • Presencial",
+                service: "Consultoria Presencial"
+            }
+        ];
+
+        document.addEventListener("DOMContentLoaded", function() {
+            renderLocalModalidades();
+            renderLocalSpreadsheets();
+            renderLocalTestimonials();
         });
 
-        async function loadPublicPixKey() {
-            try {
-                const docSnap = await getDoc(doc(db, "siteConfig", "pixKey"));
-                if (docSnap.exists() && docSnap.data().key) {
-                    activePixKey = docSnap.data().key;
-                }
-            } catch (err) {
-                console.error("Erro ao carregar chave Pix pública:", err);
-            }
-        }
-
-        async function applySectionsOrder() {
-            try {
-                const docSnap = await getDoc(doc(db, "siteConfig", "sectionsOrder"));
-                if (docSnap.exists() && docSnap.data().order) {
-                    const order = docSnap.data().order;
-                    const container = document.getElementById('mainSectionsContainer');
-                    order.forEach(id => {
-                        if (id === 'metodo' && !METODO_SECTION_ENABLED) return;
-                        const sectionEl = container.querySelector(`[data-section-id="${id}"]`);
-                        if (sectionEl) {
-                            container.appendChild(sectionEl);
-                        }
-                    });
-                }
-            } catch (err) {
-                console.error("Erro ao aplicar ordem das secções:", err);
-            }
-        }
-
-        async function loadPublicBio() {
-            try {
-                const bioDoc = await getDoc(doc(db, "siteConfig", "bio"));
-                if (bioDoc.exists()) {
-                    const bio = bioDoc.data();
-                    if (bio.p1) document.getElementById('siteBioP1').textContent = bio.p1;
-                    if (bio.p2) document.getElementById('siteBioP2').textContent = bio.p2;
-                    if (bio.citacao) document.getElementById('siteBioCitacao').textContent = bio.citacao;
-                }
-            } catch (err) {
-                console.error("Erro ao carregar bio:", err);
-            }
-        }
-
-        async function loadPublicModalidades() {
+        function renderLocalModalidades() {
             const container = document.getElementById('publicModalidadesContainer');
             if (!container) return;
-            try {
-                const docSnap = await getDoc(doc(db, "siteConfig", "modalidades"));
-                let methods = [];
-                if (docSnap.exists() && docSnap.data().methods) {
-                    methods = docSnap.data().methods;
-                } else {
-                    methods = [
-                        {
-                            badge: "CONSULTORIA ONLINE • +1 MÊS DE BRINDE",
-                            title: "Consultoria Online",
-                            desc: "Treine com propósito e resultados de verdade. Planos personalizados para sua rotina, objetivos, cadastro no app, anamnese completa, ajustes contínuos e feedbacks semanais.",
-                            plans: [
-                                { name: "Plano Bimestral", price: "R$ 350,00", note: "Iniciar ou retomar o ritmo com consistência" },
-                                { name: "Plano Trimestral (Mais Escolhido)", price: "R$ 450,00", note: "Evolução estruturada e progressão em 3 meses" },
-                                { name: "Plano Semestral", price: "R$ 750,00", note: "Constância por metade do ano e evolução sólida" }
-                            ],
-                            items: [
-                                "Treino 100% personalizado para o seu objetivo",
-                                "Cadastro no app, anamnese completa e suporte direto",
-                                "Acompanha +1 mês de brinde"
-                            ],
-                            btn: "Consultar Planos - Consultoria Online"
-                        },
-                        {
-                            badge: "CONSULTORIA PRESENCIAL",
-                            title: "Treinamento Presencial",
-                            desc: "Aulas presenciais personalizadas com correção técnica, ajustes e evolução contínua em cada treino, além de descontos exclusivos para planos semanal, quinzenal ou mensal.",
-                            plans: [
-                                { name: "Aula Programada", price: "R$ 70,00", note: "Agendamento prévio + pagamento antecipado" },
-                                { name: "Aula Avulsa", price: "R$ 100,00", note: "Pagamento no dia" }
-                            ],
-                            items: [
-                                "Desconto exclusivo para planos semanal, quinzenal ou mensal",
-                                "Vagas limitadas • Atrasos sujeitos a multa e/ou juros",
-                                "Cancelamento/remarcação com no mínimo 24h de antecedência"
-                            ],
-                            btn: "Garantir Horário - Presencial"
-                        }
-                    ];
-                }
 
-                container.innerHTML = '';
-                methods.forEach(m => {
-                    let plansHTML = `<div class="grid grid-cols-1 ${m.plans && m.plans.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-2.5 pt-2">`;
-                    if (m.plans && Array.isArray(m.plans)) {
-                        m.plans.forEach(p => {
-                            plansHTML += `
-                                <div class="bg-navy-severo/65 border border-[#182433] rounded-2xl p-3.5 space-y-1">
-                                    <span class="block text-[11px] font-bold uppercase text-lime-severo">${p.name}</span>
-                                    <span class="block text-lg font-extrabold text-white">${p.price}</span>
-                                    <span class="block text-[11px] text-gray-300 leading-snug">${p.note}</span>
-                                </div>
-                            `;
-                        });
-                    }
-                    plansHTML += `</div>`;
-
-                    let itemsHTML = '';
-                    if (m.items && Array.isArray(m.items)) {
-                        m.items.forEach(item => {
-                            itemsHTML += `<li class="flex items-start gap-2 text-gray-200 text-sm"><span class="text-lime-severo">✓</span> <span>${item}</span></li>`;
-                        });
-                    }
-
-                    const badge = m.badge || (m.title.toLowerCase().includes('online') ? "CONSULTORIA ONLINE" : "CONSULTORIA PRESENCIAL");
-                    const whatsappMsg = encodeURIComponent(`Olá Severo, gostaria de saber mais sobre ${m.title}.`);
-
-                    const cardHTML = `
-                        <div class="bg-black/95 p-6 sm:p-8 rounded-3xl border border-[#182433] flex flex-col justify-between hover:border-[#98cc19]/60 transition shadow-2xl space-y-6">
-                            <div class="space-y-4">
-                                <span class="bg-[#98cc19]/10 text-lime-severo text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-[#98cc19]/30 inline-block">${badge}</span>
-                                <h3 class="text-2xl font-bold text-white">${m.title}</h3>
-                                <p class="text-gray-300 text-sm leading-relaxed">${m.desc}</p>
-                                ${plansHTML}
-                                <ul class="space-y-2 pt-3 border-t border-[#182433]">
-                                    ${itemsHTML}
-                                </ul>
-                            </div>
-                            <div>
-                                <a href="https://wa.me/5551980161186?text=${whatsappMsg}" target="_blank" class="w-full bg-lime-severo text-black font-extrabold py-3.5 rounded-xl text-center transition block shadow-lg text-sm">${m.btn || 'Tirar Dúvidas'}</a>
-                            </div>
-                        </div>
-                    `;
-                    container.insertAdjacentHTML('beforeend', cardHTML);
-                });
-            } catch (err) {
-                console.error("Erro ao carregar modalidades públicas:", err);
-                container.innerHTML = '<p class="text-xs text-red-500 italic col-span-full text-center py-4">Erro ao carregar modalidades.</p>';
-            }
-        }
-
-        const carouselStates = {};
-
-        async function loadPublicCarousels() {
-            const container = document.getElementById('dynamicCarouselsContainer');
-            try {
-                const carouselDoc = await getDoc(doc(db, "siteConfig", "carousel"));
-                let groups = [];
-
-                if (carouselDoc.exists()) {
-                    const data = carouselDoc.data();
-                    if (data.groups && Array.isArray(data.groups)) {
-                        groups = data.groups;
-                    } else if (data.items) {
-                        groups = [{
-                            title: data.title || "Método Severo • Como Funciona",
-                            desc: data.desc || "Acompanhe os detalhes da consultoria online, presencial e política de agendamentos.",
-                            items: data.items
-                        }];
-                    }
-                }
-
-                if (groups.length === 0) {
-                    let defaultItems = [];
-                    for (let i = 1; i <= 9; i++) {
-                        defaultItems.push({ image: `_metodo-${i}.jpg`, time: 6 });
-                    }
-                    groups.push({
-                        title: "Método Severo • Como Funciona",
-                        desc: "Acompanhe os detalhes da consultoria online, presencial e política de agendamentos.",
-                        items: defaultItems
-                    });
-                }
-
-                container.innerHTML = '';
-                groups.forEach((group, index) => {
-                    let itemsHTML = '';
-                    group.items.forEach((item, iIdx) => {
-                        itemsHTML += `
-                            <div class="carousel-slide-${index} absolute inset-0 transition-opacity duration-1000 flex items-center justify-center ${iIdx === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}">
-                                <img src="${item.image}" class="max-h-full max-w-full object-contain pointer-events-none">
+            container.innerHTML = '';
+            localModalidades.forEach(m => {
+                let plansHTML = `<div class="grid grid-cols-1 ${m.plans && m.plans.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-2.5 pt-2">`;
+                if (m.plans && Array.isArray(m.plans)) {
+                    m.plans.forEach(p => {
+                        plansHTML += `
+                            <div class="bg-navy-severo/65 border border-[#182433] rounded-2xl p-3.5 space-y-1">
+                                <span class="block text-[11px] font-bold uppercase text-lime-severo">${p.name}</span>
+                                <span class="block text-lg font-extrabold text-white">${p.price}</span>
+                                <span class="block text-[11px] text-gray-300 leading-snug">${p.note}</span>
                             </div>
                         `;
                     });
+                }
+                plansHTML += `</div>`;
 
-                    const groupHTML = `
-                        <div class="max-w-sm mx-auto space-y-4">
-                            <div class="text-center space-y-2">
-                                <h4 class="text-2xl sm:text-3xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">${group.title}</h4>
-                                <p class="text-sm font-bold text-gray-200 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">${group.desc}</p>
-                            </div>
-                            <div id="carousel-frame-${index}" class="relative max-w-sm mx-auto h-[450px] sm:h-[500px] bg-black rounded-3xl overflow-hidden border border-[#182433] flex items-center justify-center p-4 shadow-2xl select-none">
-                                <button type="button" onclick="manualChangeSlide(${index}, -1)" class="absolute left-4 bottom-6 bg-black/90 hover:bg-[#98cc19] text-lime-severo hover:text-black w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg z-30 transition border border-[#98cc19]/40 shadow-xl cursor-pointer">&#10094;</button>
-                                <button type="button" onclick="manualChangeSlide(${index}, 1)" class="absolute right-4 bottom-6 bg-black/90 hover:bg-[#98cc19] text-lime-severo hover:text-black w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg z-30 transition border border-[#98cc19]/40 shadow-xl cursor-pointer">&#10095;</button>
+                let itemsHTML = '';
+                if (m.items && Array.isArray(m.items)) {
+                    m.items.forEach(item => {
+                        itemsHTML += `<li class="flex items-start gap-2 text-gray-200 text-sm"><span class="text-lime-severo">✓</span> <span>${item}</span></li>`;
+                    });
+                }
+
+                const whatsappMsg = encodeURIComponent(`Olá Severo, gostaria de saber mais sobre ${m.title}.`);
+
+                const cardHTML = `
+                    <div class="bg-black/95 p-6 sm:p-8 rounded-3xl border border-[#182433] flex flex-col justify-between hover:border-[#98cc19]/60 transition shadow-2xl space-y-6">
+                        <div class="space-y-4">
+                            <span class="bg-[#98cc19]/10 text-lime-severo text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-[#98cc19]/30 inline-block">${m.badge}</span>
+                            <h3 class="text-2xl font-bold text-white">${m.title}</h3>
+                            <p class="text-gray-300 text-sm leading-relaxed">${m.desc}</p>
+                            ${plansHTML}
+                            <ul class="space-y-2 pt-3 border-t border-[#182433]">
                                 ${itemsHTML}
-                            </div>
-                            <div class="text-center pt-1">
-                                <a href="https://wa.me/5551980161186?text=Olá%20Severo,%20tenho%20dúvida%20sobre%20o%20método%20e%20os%20planos!" target="_blank" class="bg-lime-severo text-black font-extrabold px-8 py-3.5 rounded-xl transition shadow-xl text-base inline-block">Tirar Dúvidas sobre o Método</a>
-                            </div>
+                            </ul>
                         </div>
-                    `;
-                    container.insertAdjacentHTML('beforeend', groupHTML);
-                    initCarouselSlider(index, group.items);
-                });
-            } catch (err) {
-                console.error("Erro ao carregar carrosséis públicos:", err);
-            }
+                        <div>
+                            <a href="https://wa.me/5551980161186?text=${whatsappMsg}" target="_blank" class="w-full bg-lime-severo text-black font-extrabold py-3.5 rounded-xl text-center transition block shadow-lg text-sm">${m.btn || 'Tirar Dúvidas'}</a>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHTML);
+            });
         }
 
-        function initCarouselSlider(groupIndex, items) {
-            if (!items || items.length <= 1) return;
-
-            carouselStates[groupIndex] = {
-                currentIndex: 0,
-                items: items,
-                isPaused: false,
-                timer: null
-            };
-
-            startCarouselTimer(groupIndex);
-
-            const frame = document.getElementById(`carousel-frame-${groupIndex}`);
-            if (frame) {
-                frame.addEventListener('mousedown', () => pauseCarousel(groupIndex));
-                frame.addEventListener('mouseup', () => resumeCarousel(groupIndex));
-                frame.addEventListener('mouseleave', () => resumeCarousel(groupIndex));
-
-                frame.addEventListener('touchstart', () => pauseCarousel(groupIndex));
-                frame.addEventListener('touchend', () => resumeCarousel(groupIndex));
-            }
-        }
-
-        function startCarouselTimer(groupIndex) {
-            const state = carouselStates[groupIndex];
-            if (!state) return;
-
-            if (state.timer) clearInterval(state.timer);
-
-            state.timer = setInterval(() => {
-                if (!state.isPaused) {
-                    changeSlide(groupIndex, 1);
-                }
-            }, (state.items[state.currentIndex].time || 6) * 1000);
-        }
-
-        function pauseCarousel(groupIndex) {
-            if (carouselStates[groupIndex]) {
-                carouselStates[groupIndex].isPaused = true;
-            }
-        }
-
-        function resumeCarousel(groupIndex) {
-            if (carouselStates[groupIndex]) {
-                carouselStates[groupIndex].isPaused = false;
-            }
-        }
-
-        function changeSlide(groupIndex, direction) {
-            const state = carouselStates[groupIndex];
-            if (!state) return;
-
-            const slides = document.querySelectorAll(`.carousel-slide-${groupIndex}`);
-            if (!slides.length) return;
-
-            slides[state.currentIndex].classList.remove('opacity-100', 'z-10');
-            slides[state.currentIndex].classList.add('opacity-0', 'z-0');
-
-            state.currentIndex = (state.currentIndex + direction + slides.length) % slides.length;
-
-            slides[state.currentIndex].classList.remove('opacity-0', 'z-0');
-            slides[state.currentIndex].classList.add('opacity-100', 'z-10');
-        }
-
-        window.manualChangeSlide = function(groupIndex, direction) {
-            pauseCarousel(groupIndex);
-            changeSlide(groupIndex, direction);
-            startCarouselTimer(groupIndex);
-        }
-
-        async function loadPublicSpreadsheets() {
+        function renderLocalSpreadsheets() {
             const container = document.getElementById('publicSpreadsheetsContainer');
-            try {
-                const querySnapshot = await getDocs(collection(db, "spreadsheets"));
-                container.innerHTML = '';
-                if (querySnapshot.empty) {
-                    container.innerHTML = '<p class="text-xs text-gray-400 italic col-span-full text-center py-4">Nenhuma planilha disponível no momento.</p>';
-                    return;
-                }
-                querySnapshot.forEach((docSnap) => {
-                    const s = docSnap.data();
-                    const price = s.price || "R$ 29,90";
-                    const cardHTML = `
-                        <div class="bg-black/95 p-6 sm:p-8 rounded-3xl border border-[#182433] flex flex-col justify-between hover:border-[#98cc19]/60 transition shadow-2xl">
-                            <div>
-                                <span class="bg-[#98cc19]/10 text-lime-severo text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-[#98cc19]/30">PLANILHA</span>
-                                <div class="flex justify-between items-start gap-2 mt-3 mb-2">
-                                    <h4 class="text-2xl font-bold text-white">${s.name}</h4>
-                                    <span class="text-lime-severo font-extrabold text-lg">${price}</span>
-                                </div>
-                                <p class="text-gray-300 mb-5 text-sm leading-relaxed line-clamp-3">${s.description}</p>
-                            </div>
-                            <button type="button" onclick="openSpreadsheetModal('${encodeURIComponent(s.name)}', '${encodeURIComponent(s.description)}', '${encodeURIComponent(price)}')" class="w-full bg-lime-severo text-black font-extrabold py-3.5 rounded-xl text-center transition block shadow-lg text-sm cursor-pointer">Sobre a Planilha</button>
-                        </div>
-                    `;
-                    container.insertAdjacentHTML('beforeend', cardHTML);
-                });
-            } catch (err) {
-                console.error("Erro ao carregar planilhas públicas:", err);
-                container.innerHTML = '<p class="text-xs text-red-500 italic col-span-full text-center py-4">Erro ao carregar planilhas.</p>';
+            if (!container) return;
+
+            container.innerHTML = '';
+            if (!localSpreadsheets.length) {
+                container.innerHTML = '<p class="text-xs text-gray-400 italic col-span-full text-center py-4">Nenhuma planilha disponível no momento.</p>';
+                return;
             }
+
+            localSpreadsheets.forEach((s) => {
+                const price = s.price || "R$ 29,90";
+                const cardHTML = `
+                    <div class="bg-black/95 p-6 sm:p-8 rounded-3xl border border-[#182433] flex flex-col justify-between hover:border-[#98cc19]/60 transition shadow-2xl">
+                        <div>
+                            <span class="bg-[#98cc19]/10 text-lime-severo text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-[#98cc19]/30">PLANILHA</span>
+                            <div class="flex justify-between items-start gap-2 mt-3 mb-2">
+                                <h4 class="text-2xl font-bold text-white">${s.name}</h4>
+                                <span class="text-lime-severo font-extrabold text-lg">${price}</span>
+                            </div>
+                            <p class="text-gray-300 mb-5 text-sm leading-relaxed line-clamp-3">${s.description}</p>
+                        </div>
+                        <button type="button" onclick="openSpreadsheetModal('${encodeURIComponent(s.name)}', '${encodeURIComponent(s.description)}', '${encodeURIComponent(price)}')" class="w-full bg-lime-severo text-black font-extrabold py-3.5 rounded-xl text-center transition block shadow-lg text-sm cursor-pointer">Sobre a Planilha</button>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHTML);
+            });
         }
 
         let selectedSpreadsheetName = '';
@@ -774,38 +572,14 @@
             document.getElementById('pixModal').classList.add('hidden');
         }
 
-        let approvedTestimonials = [];
+        let approvedTestimonials = [...defaultTestimonials];
         let currentTestimonialIndex = 0;
 
-        async function loadPublicTestimonials() {
-            const container = document.getElementById('testimonialSlideContainer');
-            const counterEl = document.getElementById('testimonialCounter');
-            try {
-                const querySnapshot = await getDocs(collection(db, "testimonials"));
-                approvedTestimonials = [];
-
-                querySnapshot.forEach((docSnap) => {
-                    const t = docSnap.data();
-                    if (t.status === 'aprovado') {
-                        approvedTestimonials.push(t);
-                    }
-                });
-
-                approvedTestimonials = approvedTestimonials.slice(-30);
-
-                if (approvedTestimonials.length === 0) {
-                    approvedTestimonials = [
-                        { message: "Treino estruturado, acompanhamento próximo e ajustes constantes fizeram toda a diferença na minha evolução.", name: "Aluno(a) • Consultoria Online", service: "Consultoria Online" },
-                        { message: "A correção técnica e o foco em cada aula presencial elevaram o nível dos meus treinos desde a primeira semana.", name: "Aluno(a) • Presencial", service: "Consultoria Presencial" }
-                    ];
-                }
-
-                currentTestimonialIndex = 0;
-                renderTestimonialSlide();
-            } catch (err) {
-                console.error("Erro ao carregar depoimentos públicos:", err);
-                container.innerHTML = '<p class="text-xs text-red-500 italic text-center">Erro ao carregar relatos.</p>';
-            }
+        function renderLocalTestimonials() {
+            const savedApproved = JSON.parse(localStorage.getItem("severo_local_approved_testimonials") || "[]");
+            approvedTestimonials = [...defaultTestimonials, ...savedApproved].slice(-30);
+            currentTestimonialIndex = 0;
+            renderTestimonialSlide();
         }
 
         function renderTestimonialSlide() {
@@ -840,27 +614,26 @@
             document.getElementById('testimonialModal').classList.add('hidden');
         }
 
-        window.submitTestimonial = async function(e) {
+        window.submitTestimonial = function(e) {
             e.preventDefault();
-            const name = document.getElementById('clientName').value;
+            const name = document.getElementById('clientName').value.trim();
             const service = document.getElementById('clientService').value;
-            const message = document.getElementById('clientMessage').value;
+            const message = document.getElementById('clientMessage').value.trim();
 
-            try {
-                await addDoc(collection(db, "testimonials"), {
-                    name,
-                    service,
-                    message,
-                    status: 'pendente',
-                    date: new Date().toLocaleDateString('pt-BR')
-                });
-                closeTestimonialModal();
-                alert('Relato enviado com sucesso! Aguardando aprovação no painel administrativo.');
-                document.getElementById('clientName').value = '';
-                document.getElementById('clientMessage').value = '';
-            } catch (err) {
-                alert('Erro ao enviar relato: ' + err.message);
-            }
+            const pendingList = JSON.parse(localStorage.getItem("severo_local_pending_testimonials") || "[]");
+            pendingList.push({
+                name,
+                service,
+                message,
+                status: 'pendente',
+                date: new Date().toLocaleDateString('pt-BR')
+            });
+            localStorage.setItem("severo_local_pending_testimonials", JSON.stringify(pendingList));
+
+            closeTestimonialModal();
+            alert('Relato salvo localmente para teste (modo local sem banco externo).');
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientMessage').value = '';
         }
     </script>
 </body>
